@@ -175,6 +175,12 @@
     .day-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid rgba(216, 117, 144, 0.15); }
     .day-title { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.3rem; font-weight: 600; color: var(--accent-dark); }
     .today-pill { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; background: var(--soft-pill); color: var(--accent-dark); padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+    .day-happenings { display: flex; flex-direction: column; gap: 5px; margin: -2px 0 8px; }
+    .day-happening { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; padding: 5px 7px 5px 9px; border-radius: 10px; background: linear-gradient(135deg, rgba(253,240,244,0.96), rgba(255,255,255,0.82)); border: 1px solid rgba(216,117,144,0.11); color: var(--text-main); font-size: 0.72rem; }
+    .day-happening-text { display: flex; align-items: baseline; min-width: 0; gap: 6px; }
+    .day-happening-text::before { content: '•'; color: var(--accent); font-size: 1rem; line-height: 1; flex: 0 0 auto; }
+    .day-happening-all-week { font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.7px; color: var(--accent-dark); flex: 0 0 auto; }
+    .day-happening .del-btn { width: 22px; height: 22px; font-size: 0.65rem; flex: 0 0 22px; }
     .day-task-list { flex: 1; overflow-y: auto; max-height: 520px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px; }
     .week-task { display: flex; flex-direction: column; gap: 4px; }
     .week-task-actions { display: flex; align-items: center; gap: 2px; }
@@ -182,9 +188,9 @@
     .subtask-toggle { font-size: 0.95rem; line-height: 1; }
     .subtask-toggle:hover, .subtask-delete:hover { opacity: 1; color: var(--accent-dark); }
     .subtask-list { display: flex; flex-direction: column; gap: 4px; margin-left: 18px; padding-left: 8px; border-left: 1px solid rgba(216, 117, 144, 0.18); }
-    .subtask-row { padding: 4px 8px; font-size: 0.72rem; background: rgba(255, 255, 255, 0.55); }
+    .subtask-row { padding: 5px 8px; font-size: 0.72rem; background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(216,117,144,0.10); border-radius: 9px; }
     .subtask-row .item-label { gap: 6px; }
-    .subtask-row input[type="checkbox"] { width: 13px; height: 13px; }
+    .subtask-row input[type="checkbox"] { width: 15px; height: 15px; }
     .subtask-add-form, .task-entry-form { display: flex; align-items: center; gap: 8px; padding: 6px 9px; border: 1px solid transparent; border-radius: 12px; }
     .subtask-add-form { margin: 2px 0 2px 18px; }
     .task-entry-form:focus-within, .subtask-add-form:focus-within { background: rgba(255,255,255,0.72); border-color: rgba(216,117,144,0.2); }
@@ -412,7 +418,6 @@
           <input type="text" id="happening-input" class="happening-input" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Plans, events, appointments, birthdays, or anything else...">
           <button type="submit" class="accent-btn">Add</button>
         </form>
-        <div id="happenings-list" class="happenings-list"></div>
       </div>
     </section>
 
@@ -581,6 +586,10 @@
       return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date().getDay()];
     }
 
+    function createFallbackSubtaskId() {
+      return Date.now() + Math.floor(Math.random() * 100000);
+    }
+
     function loadData() {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
@@ -597,7 +606,15 @@
           DAYS.forEach(d => {
             appData.weekTasks[d.key] = (appData.weekTasks[d.key] || []).map(task => ({
               ...task,
-              subtasks: Array.isArray(task.subtasks) ? task.subtasks : []
+              subtasks: Array.isArray(task.subtasks)
+                ? task.subtasks
+                    .filter(subtask => subtask && typeof subtask.text === 'string' && subtask.text.trim())
+                    .map(subtask => ({
+                      id: subtask.id ?? createFallbackSubtaskId(),
+                      text: subtask.text.trim(),
+                      done: subtask.done === true
+                    }))
+                : []
             }));
           });
         } catch (e) {}
@@ -655,6 +672,22 @@
       DAYS.forEach(d => {
         const isToday = d.key === today;
         const tasks = appData.weekTasks[d.key] || [];
+        const happenings = appData.happenings.filter(happening =>
+          happening.day === d.key || (happening.day === 'All Week' && d.key === 'Sun')
+        );
+        const happeningsHTML = happenings.length ? `
+          <div class="day-happenings">
+            ${happenings.map(happening => `
+              <div class="day-happening">
+                <span class="day-happening-text">
+                  ${happening.day === 'All Week' ? '<span class="day-happening-all-week">All week</span>' : ''}
+                  <span>${escapeHTML(happening.text)}</span>
+                </span>
+                <button class="del-btn" title="Delete happening" onclick="deleteHappening(${happening.id})">✕</button>
+              </div>
+            `).join('')}
+          </div>
+        ` : '';
         const card = document.createElement('div');
         card.className = `day-card ${d.wide ? 'sunday-span' : ''} ${isToday ? 'today-highlight' : ''}`;
 
@@ -669,8 +702,6 @@
               <button class="subtask-delete" title="Delete subtask" onclick="deleteWeekSubtask('${d.key}', ${t.id}, ${subtask.id})">✕</button>
             </div>
           `).join('');
-          const isExpanded = expandedWeekTasks.has(`${d.key}-${t.id}`);
-
           return `
             <div class="week-task">
               <div class="item-row">
@@ -679,17 +710,14 @@
                   <span class="${t.done ? 'done-text' : ''}">${escapeHTML(t.text)}</span>
                 </label>
                 <div class="week-task-actions">
-                  <button class="subtask-toggle" title="${isExpanded ? 'Hide' : 'Add'} subtasks" aria-label="${isExpanded ? 'Hide' : 'Add'} subtasks" onclick="toggleSubtaskForm('${d.key}', ${t.id})">${isExpanded ? '−' : '+'}</button>
                   <button class="del-btn" title="Delete task" onclick="deleteWeekTask('${d.key}', ${t.id})">✕</button>
                 </div>
               </div>
               ${subtasksHTML ? `<div class="subtask-list">${subtasksHTML}</div>` : ''}
-              ${isExpanded ? `
-                <form class="subtask-add-form" onsubmit="addWeekSubtask(event, '${d.key}', ${t.id})">
-                  <span class="subtask-entry-mark" aria-hidden="true">↳</span>
-                  <input type="text" id="subtask-input-${d.key}-${t.id}" class="subtask-input" placeholder="Add a subtask…" aria-label="Add subtask to ${escapeHTML(t.text)}" autocomplete="off" autocorrect="off" spellcheck="false" onkeydown="handleWeekSubtaskKeydown(event, '${d.key}', ${t.id})">
-                </form>
-              ` : ''}
+              <form class="subtask-add-form" onsubmit="addWeekSubtask(event, '${d.key}', ${t.id})">
+                <span class="subtask-entry-mark" aria-hidden="true">↳</span>
+                <input type="text" id="subtask-input-${d.key}-${t.id}" class="subtask-input" placeholder="Add a subtask…" aria-label="Add subtask to ${escapeHTML(t.text)}" autocomplete="off" autocorrect="off" spellcheck="false" onkeydown="handleWeekSubtaskKeydown(event, '${d.key}', ${t.id})">
+              </form>
             </div>
           `;
         }).join('');
@@ -699,6 +727,7 @@
             <span class="day-title">${d.label}</span>
             ${isToday ? '<span class="today-pill">Today</span>' : ''}
           </div>
+          ${happeningsHTML}
           <div class="day-task-list">
             ${tasksHTML}
             <form class="task-entry-form" onsubmit="addWeekTask(event, '${d.key}')">
@@ -954,20 +983,7 @@
     }
 
     function renderHappenings() {
-      const list = document.getElementById('happenings-list');
-      list.innerHTML = '';
-      appData.happenings.forEach(happening => {
-        const dayLabel = happening.day === 'All Week'
-          ? 'All week'
-          : DAYS.find(d => d.key === happening.day)?.label || happening.day;
-        const row = document.createElement('div');
-        row.className = 'happening-row';
-        row.innerHTML = `
-          <span><strong>${escapeHTML(dayLabel)}</strong>${escapeHTML(happening.text)}</span>
-          <button class="del-btn" title="Delete" onclick="deleteHappening(${happening.id})">✕</button>
-        `;
-        list.appendChild(row);
-      });
+      renderWeekGrid();
     }
 
     function addHappening(e) {
