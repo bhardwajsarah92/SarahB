@@ -184,15 +184,16 @@
     .subtask-row { padding: 4px 8px; font-size: 0.72rem; background: rgba(255, 255, 255, 0.55); }
     .subtask-row .item-label { gap: 6px; }
     .subtask-row input[type="checkbox"] { width: 13px; height: 13px; }
-    .subtask-add-form { display: flex; gap: 5px; margin: 2px 0 2px 18px; }
-    .subtask-input { flex: 1; min-width: 0; background: rgba(255, 255, 255, 0.75); border: 1px solid rgba(216, 117, 144, 0.2); border-radius: 999px; padding: 5px 9px; font-size: 0.7rem; color: var(--text-main); outline: none; font-family: inherit; }
-    .subtask-input:focus { border-color: var(--accent); }
-    .subtask-add-btn { background: var(--soft-pill); color: var(--accent-dark); border: none; width: 23px; height: 23px; border-radius: 50%; font-size: 0.85rem; cursor: pointer; }
-    .day-add-form { display: flex; gap: 6px; margin-top: auto; }
-    .day-input { flex: 1; background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(216, 117, 144, 0.25); border-radius: 999px; padding: 6px 12px; font-size: 0.78rem; color: var(--text-main); outline: none; font-family: inherit; }
-    .day-input:focus { border-color: var(--accent); }
-    .day-add-btn { background: var(--accent); color: #fff; border: none; width: 28px; height: 28px; border-radius: 50%; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .day-add-btn:hover { background: var(--accent-dark); }
+    .subtask-add-form, .task-entry-form { display: flex; align-items: center; gap: 8px; padding: 6px 9px; border: 1px solid transparent; border-radius: 12px; }
+    .subtask-add-form { margin: 2px 0 2px 18px; }
+    .task-entry-form:focus-within, .subtask-add-form:focus-within { background: rgba(255,255,255,0.72); border-color: rgba(216,117,144,0.2); }
+    .task-entry-mark { width: 15px; height: 15px; flex: 0 0 15px; border: 1.5px solid rgba(181,79,108,0.42); border-radius: 5px; }
+    .subtask-entry-mark { color: var(--accent); font-size: 1rem; line-height: 1; width: 13px; flex: 0 0 13px; text-align: center; }
+    .task-entry-input, .subtask-input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--text-main); font-family: inherit; font-size: 0.78rem; }
+    .task-entry-input { padding: 2px 0; }
+    .task-entry-input::placeholder, .subtask-input::placeholder { color: var(--text-muted); opacity: 0.72; }
+    .subtask-input { font-size: 0.72rem; }
+    .task-entry-hint { color: var(--text-muted); font-size: 0.66rem; text-align: center; opacity: 0.78; padding: 3px 4px 0; }
     .row-two-split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: stretch; }
     .row-equal-split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
     @media (max-width: 900px) { .row-two-split, .row-equal-split { grid-template-columns: 1fr; } }
@@ -214,6 +215,11 @@
     .flocus-screen.fullscreen-active { position: fixed; inset: 0; z-index: 100; border-radius: 0; padding: 40px; }
     .flocus-screen.fullscreen-active .timer-digits { font-size: 7.5rem; }
 
+    .focus-intention { width: min(100%, 520px); margin: 0 auto 18px; }
+    .focus-intention-label { display: block; margin-bottom: 7px; color: rgba(255,255,255,0.82); font-size: 0.66rem; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; }
+    .focus-intention-input { width: 100%; padding: 10px 15px; border: 1px solid rgba(255,255,255,0.4); border-radius: 15px; outline: none; background: rgba(255,255,255,0.16); color: #fff; font: 600 1.05rem 'Plus Jakarta Sans', sans-serif; text-align: center; }
+    .focus-intention-input::placeholder { color: rgba(255,255,255,0.75); font-weight: 400; }
+    .focus-intention-input:focus { background: rgba(255,255,255,0.24); border-color: rgba(255,255,255,0.78); box-shadow: 0 0 0 3px rgba(255,255,255,0.12); }
     .screen-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; width: 100%; max-width: 460px; margin-inline: auto; gap: 6px; }
     .mode-pills { display: flex; gap: 4px; background: rgba(255, 255, 255, 0.25); padding: 4px; border-radius: 999px; }
     .mode-btn { border: none; background: transparent; color: #fff; font-size: 0.74rem; font-weight: 600; padding: 5px 11px; border-radius: 999px; cursor: pointer; }
@@ -418,6 +424,10 @@
         </div>
 
         <div id="flocus-screen" class="flocus-screen">
+          <div class="focus-intention">
+            <label class="focus-intention-label" for="focus-task-input">What are you focusing on?</label>
+            <input type="text" id="focus-task-input" class="focus-intention-input" maxlength="100" placeholder="Set an intention for this session…" oninput="saveAll()">
+          </div>
           <div class="screen-top-bar">
             <div class="mode-pills">
               <button class="mode-btn active" onclick="setTimerMode(25, 'Deep Focus', this)">25m</button>
@@ -561,6 +571,7 @@
         { id: 3, text: 'Hydrate (2L water)', done: false }
       ],
       happenings: [],
+      focusTask: '',
       notes: ''
     };
     const expandedWeekTasks = new Set();
@@ -579,7 +590,8 @@
             ...parsed,
             weekTasks: { ...appData.weekTasks, ...(parsed.weekTasks || {}) },
             focusMinutes: { ...appData.focusMinutes, ...(parsed.focusMinutes || {}) },
-            happenings: Array.isArray(parsed.happenings) ? parsed.happenings : []
+            happenings: Array.isArray(parsed.happenings) ? parsed.happenings : [],
+            focusTask: typeof parsed.focusTask === 'string' ? parsed.focusTask : ''
           };
           DAYS.forEach(d => {
             appData.weekTasks[d.key] = (appData.weekTasks[d.key] || []).map(task => ({
@@ -594,6 +606,7 @@
 
     function saveAll() {
       appData.notes = document.getElementById('notes-area').value;
+      appData.focusTask = document.getElementById('focus-task-input').value;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
       const ind = document.getElementById('save-indicator');
       ind.textContent = 'Saving...';
@@ -604,6 +617,7 @@
       const currentQuote = AESTHETIC_QUOTES[appData.quoteIndex % AESTHETIC_QUOTES.length];
       document.getElementById('hero-quote-display').textContent = currentQuote;
       document.getElementById('notes-area').value = appData.notes || '';
+      document.getElementById('focus-task-input').value = appData.focusTask || '';
       renderWeekGrid();
       renderHabits();
       renderChart();
@@ -671,8 +685,8 @@
               ${subtasksHTML ? `<div class="subtask-list">${subtasksHTML}</div>` : ''}
               ${isExpanded ? `
                 <form class="subtask-add-form" onsubmit="addWeekSubtask(event, '${d.key}', ${t.id})">
-                  <input type="text" id="subtask-input-${d.key}-${t.id}" class="subtask-input" placeholder="Add subtask...">
-                  <button type="submit" class="subtask-add-btn" aria-label="Add subtask">+</button>
+                  <span class="subtask-entry-mark" aria-hidden="true">↳</span>
+                  <input type="text" id="subtask-input-${d.key}-${t.id}" class="subtask-input" placeholder="Add a subtask…" aria-label="Add subtask to ${escapeHTML(t.text)}" onkeydown="handleWeekSubtaskKeydown(event, '${d.key}', ${t.id})">
                 </form>
               ` : ''}
             </div>
@@ -684,25 +698,74 @@
             <span class="day-title">${d.label}</span>
             ${isToday ? '<span class="today-pill">Today</span>' : ''}
           </div>
-          <div class="day-task-list">${tasksHTML}</div>
-          <form class="day-add-form" onsubmit="addWeekTask(event, '${d.key}')">
-            <input type="text" id="input-${d.key}" class="day-input" placeholder="Add task...">
-            <button type="submit" class="day-add-btn">+</button>
-          </form>
+          <div class="day-task-list">
+            ${tasksHTML}
+            <form class="task-entry-form" onsubmit="addWeekTask(event, '${d.key}')">
+              <span class="task-entry-mark" aria-hidden="true"></span>
+              <input type="text" id="input-${d.key}" class="task-entry-input" placeholder="Add a task…" aria-label="Add task for ${d.label}" onkeydown="handleWeekTaskKeydown(event, '${d.key}')">
+            </form>
+          </div>
+          <div class="task-entry-hint">Enter to add · Tab to make a subtask</div>
         `;
         container.appendChild(card);
       });
       updateOverview();
     }
 
+    function createWeekTaskId() {
+      const ids = DAYS.flatMap(d => (appData.weekTasks[d.key] || []).flatMap(task => [
+        task.id,
+        ...(task.subtasks || []).map(subtask => subtask.id)
+      ]));
+      let id = Date.now();
+      while (ids.includes(id)) id++;
+      return id;
+    }
+
     function addWeekTask(e, dayKey) {
-      e.preventDefault();
+      e?.preventDefault();
       const inp = document.getElementById(`input-${dayKey}`);
       if (!inp.value.trim()) return;
-      appData.weekTasks[dayKey].push({ id: Date.now(), text: inp.value.trim(), done: false, subtasks: [] });
-      inp.value = '';
+      appData.weekTasks[dayKey].push({ id: createWeekTaskId(), text: inp.value.trim(), done: false, subtasks: [] });
       saveAll();
       renderWeekGrid();
+      document.getElementById(`input-${dayKey}`).focus();
+    }
+
+    function handleWeekTaskKeydown(e, dayKey) {
+      const inp = e.currentTarget;
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        addWeekTask(e, dayKey);
+        return;
+      }
+      if (e.key !== 'Tab' || e.shiftKey) return;
+
+      const tasks = appData.weekTasks[dayKey] || [];
+      const parentTask = tasks[tasks.length - 1];
+      if (!parentTask) return;
+      e.preventDefault();
+      if (inp.value.trim()) {
+        addWeekSubtaskText(dayKey, parentTask.id, inp.value.trim());
+        inp.value = '';
+        saveAll();
+        renderWeekGrid();
+        document.getElementById(`subtask-input-${dayKey}-${parentTask.id}`)?.focus();
+      } else {
+        expandedWeekTasks.add(`${dayKey}-${parentTask.id}`);
+        renderWeekGrid();
+        document.getElementById(`subtask-input-${dayKey}-${parentTask.id}`)?.focus();
+      }
+    }
+
+    function handleWeekSubtaskKeydown(e, dayKey, taskId) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        addWeekSubtask(e, dayKey, taskId);
+      } else if (e.key === 'Tab' && e.shiftKey) {
+        e.preventDefault();
+        document.getElementById(`input-${dayKey}`).focus();
+      }
     }
 
     function toggleSubtaskForm(dayKey, taskId) {
@@ -716,16 +779,21 @@
     }
 
     function addWeekSubtask(e, dayKey, taskId) {
-      e.preventDefault();
+      e?.preventDefault();
       const inp = document.getElementById(`subtask-input-${dayKey}-${taskId}`);
       if (!inp.value.trim()) return;
+      addWeekSubtaskText(dayKey, taskId, inp.value.trim());
+      saveAll();
+      renderWeekGrid();
+      document.getElementById(`subtask-input-${dayKey}-${taskId}`)?.focus();
+    }
+
+    function addWeekSubtaskText(dayKey, taskId, text) {
       const task = appData.weekTasks[dayKey].find(t => t.id === taskId);
       if (!task) return;
       if (!Array.isArray(task.subtasks)) task.subtasks = [];
-      task.subtasks.push({ id: Date.now(), text: inp.value.trim(), done: false });
-      inp.value = '';
-      saveAll();
-      renderWeekGrid();
+      expandedWeekTasks.add(`${dayKey}-${taskId}`);
+      task.subtasks.push({ id: createWeekTaskId(), text, done: false });
     }
 
     function toggleWeekTask(dayKey, id) {
