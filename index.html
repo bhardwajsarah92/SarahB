@@ -76,22 +76,6 @@
       padding-top: 6px;
     }
 
-    .banner-center { text-align: center; }
-    .serif-italic { font-family: 'Cormorant Garamond', serif; font-style: italic; }
-    .banner-greeting { font-size: 1.45rem; font-weight: 600; color: var(--text-main); }
-    .banner-date { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); margin-top: 2px; }
-    .banner-right { display: flex; align-items: center; gap: 12px; }
-
-    .hours-badge {
-      background: var(--soft-pill);
-      border: 1px solid #fff;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent-dark);
-    }
-
     .main-container {
       max-width: 1460px;
       margin: 20px auto;
@@ -118,9 +102,8 @@
 
     .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
     .card-title { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.65rem; font-weight: 600; color: var(--text-main); }
-    .overview-grid { display: grid; grid-template-columns: 1.35fr repeat(3, 1fr); gap: 12px; }
+    .overview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .overview-card { min-height: 88px; display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.64); border: 1px solid rgba(255,255,255,0.92); border-radius: 20px; padding: 14px 16px; box-shadow: 0 8px 24px rgba(181,79,108,0.035); }
-    .overview-card:first-child { background: linear-gradient(135deg, rgba(255,255,255,0.82), rgba(253,240,244,0.9)); }
     .overview-icon { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 14px; display: grid; place-items: center; background: var(--soft-pill); color: var(--accent-dark); font-size: 1.05rem; }
     .overview-copy { min-width: 0; }
     .overview-eyebrow { display: block; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 4px; }
@@ -136,11 +119,8 @@
     @media (max-width: 1100px) { .week-grid-wide { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 640px) {
       .week-grid-wide { grid-template-columns: 1fr; }
-      .top-banner { position: relative; padding: 12px 18px; flex-wrap: wrap; gap: 8px; }
-      .top-banner > div:first-child svg { width: 145px; height: 38px; }
-      .banner-center { order: 3; width: 100%; padding-top: 4px; }
-      .banner-right { margin-left: auto; }
-      .hours-badge { display: none; }
+      .top-banner { position: relative; padding: 10px 18px; }
+      .brand-signature { font-size: 2.8rem; }
       .main-container { margin-top: 12px; padding-inline: 14px; gap: 14px; }
       .card { border-radius: 22px; padding: 16px; }
       .card-title { font-size: 1.42rem; }
@@ -191,6 +171,7 @@
     .subtask-row { padding: 5px 8px; font-size: 0.72rem; background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(216,117,144,0.10); border-radius: 9px; }
     .subtask-row .item-label { gap: 6px; }
     .subtask-row input[type="checkbox"] { width: 15px; height: 15px; }
+    .subtask-delete { width: 24px; height: 24px; font-size: 0.75rem; }
     .subtask-add-form, .task-entry-form { display: flex; align-items: center; gap: 8px; padding: 6px 9px; border: 1px solid transparent; border-radius: 12px; }
     .subtask-add-form { margin: 2px 0 2px 18px; }
     .task-entry-form:focus-within, .subtask-add-form:focus-within { background: rgba(255,255,255,0.72); border-color: rgba(216,117,144,0.2); }
@@ -200,6 +181,7 @@
     .task-entry-input { padding: 2px 0; }
     .task-entry-input::placeholder, .subtask-input::placeholder { color: var(--text-muted); opacity: 0.72; }
     .subtask-input { font-size: 0.72rem; }
+    .subtask-add-button { flex: 0 0 auto; border: 0; background: transparent; color: var(--accent-dark); font: 600 0.7rem 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
     .task-entry-hint { color: var(--text-muted); font-size: 0.66rem; text-align: center; opacity: 0.78; padding: 3px 4px 0; }
     .row-two-split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: stretch; }
     .row-equal-split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
@@ -254,7 +236,10 @@
     button, input, textarea { transition: background 160ms ease, color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease, opacity 160ms ease; }
     button:active { transform: scale(0.97); }
     .item-label { display: flex; align-items: center; gap: 8px; flex: 1; cursor: pointer; word-break: break-word; }
-    input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; flex-shrink: 0; }
+    input[type="checkbox"] { appearance: none; display: grid; place-content: center; width: 16px; height: 16px; border: 1.5px solid rgba(181,79,108,0.48); border-radius: 4px; background: #fff; cursor: pointer; flex-shrink: 0; }
+    input[type="checkbox"]:checked { border-color: var(--accent); background: var(--accent); }
+    input[type="checkbox"]:checked::after { content: '✓'; color: #fff; font-size: 11px; font-weight: 700; line-height: 1; }
+    input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
     .done-text { text-decoration: line-through; opacity: 0.5; }
     .del-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 0.75rem; opacity: 0.5; padding-left: 6px; }
     .del-btn:hover { opacity: 1; color: var(--accent-dark); }
@@ -280,6 +265,26 @@
       padding: 20px 24px;
       box-shadow: 0 14px 34px rgba(181,79,108,0.07);
     }
+    .welcome-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 28px;
+      background: linear-gradient(120deg, rgba(255,255,255,0.94), rgba(253,240,244,0.82));
+      border: 1px solid rgba(255,255,255,0.96);
+      border-radius: 26px;
+      box-shadow: 0 14px 34px rgba(181,79,108,0.07);
+    }
+    .welcome-copy { min-width: 0; }
+    .welcome-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 600; line-height: 1.1; color: var(--text-main); }
+    .welcome-message { margin-top: 8px; color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+    .welcome-date { display: block; margin-top: 10px; color: var(--accent-dark); font-size: 0.67rem; text-transform: uppercase; letter-spacing: 1.5px; }
+    .welcome-card.reveal-ready { opacity: 0; transform: translateY(18px); transition: opacity 650ms ease, transform 650ms ease; }
+    .welcome-card.reveal-ready.is-visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .welcome-card.reveal-ready { opacity: 1; transform: none; transition: none; }
+    }
     .daily-muse-hero::after {
       content: '✦';
       position: absolute;
@@ -304,6 +309,7 @@
     .happening-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 9px 7px 11px; background: rgba(255,255,255,0.68); border: 1px solid rgba(255,255,255,0.9); border-radius: 12px; font-size: 0.76rem; }
     .happening-row strong { color: var(--accent-dark); margin-right: 7px; }
     @media (max-width: 640px) {
+      .welcome-card { align-items: flex-start; flex-direction: column; padding: 20px; }
       .daily-muse-hero { grid-template-columns: 1fr; padding: 18px; }
       .hero-quote-action { justify-self: start; }
       .happenings-form { grid-template-columns: 1fr; }
@@ -317,48 +323,21 @@
 <body>
 
   <header class="top-banner">
-    <div style="display:flex; align-items:center; user-select:none; padding: 2px 0;">
-  <svg width="215" height="56" viewBox="0 0 320 84" fill="none" xmlns="http://w3.org">
-    <defs>
-      <linearGradient id="roseSig" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#b54f6c"/>
-        <stop offset="60%" stop-color="#d87590"/>
-        <stop offset="100%" stop-color="#b54f6c"/>
-      </linearGradient>
-    </defs>
-    <!-- Flowing Calligraphy Flourish & Signature -->
-    <path d="M58 18 C42 10, 22 18, 25 32 C28 45, 58 44, 54 60 C50 74, 24 73, 16 62" stroke="url(#roseSig)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-    <path d="M74 46 C64 46, 58 58, 66 63 C73 67, 81 56, 83 47 C82 57, 84 64, 91 63 C97 62, 102 52, 104 46 C105 53, 105 63, 105 63 C107 52, 114 45, 121 47" stroke="url(#roseSig)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <path d="M138 46 C128 46, 122 58, 130 63 C137 67, 145 56, 147 47 C146 57, 148 64, 155 63 C162 62, 169 40, 173 20 C170 36, 166 54, 166 63 C170 52, 178 46, 184 48 C189 50, 187 62, 194 63 C200 63, 206 56, 210 50" stroke="url(#roseSig)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <!-- Elegant Capital B. -->
-    <path d="M236 18 C232 36, 228 52, 225 65 M226 22 C242 14, 264 16, 261 30 C259 39, 242 42, 233 42 C248 41, 268 45, 264 59 C260 70, 236 69, 222 62" stroke="url(#roseSig)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <circle cx="278" cy="61" r="2.4" fill="#b54f6c"/>
-    <!-- Delicate Swash Underline -->
-    <path d="M24 74 C95 81, 205 79, 290 69" stroke="#e495ab" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.8"/>
-  </svg>
-</div>
-    
-    <div class="banner-center">
-      <div id="greeting" class="serif-italic banner-greeting">Good evening, Sarah ✨</div>
-      <div id="date-display" class="banner-date"></div>
-    </div>
-
-    <div class="banner-right">
-      <div class="hours-badge" id="header-hours">0.0 hrs focused</div>
-      <button onclick="exportData()" class="accent-btn">Backup ↓</button>
-    </div>
+    <div class="brand-signature">Sarah B.</div>
   </header>
 
   <main class="main-container">
 
-    <section class="overview-grid" aria-label="Daily dashboard overview">
-      <div class="overview-card">
-        <div class="overview-icon" aria-hidden="true">✦</div>
-        <div class="overview-copy">
-          <span class="overview-eyebrow">A beautiful day ahead</span>
-          <strong class="overview-value" id="overview-greeting">Good morning, Sarah</strong>
-        </div>
+    <section class="welcome-card" id="welcome-card" aria-label="Personal welcome">
+      <div class="welcome-copy">
+        <h1 class="welcome-title" id="greeting">Good afternoon, Sarah</h1>
+        <p class="welcome-message" id="welcome-message"></p>
+        <span class="welcome-date" id="date-display"></span>
       </div>
+      <button onclick="exportData()" class="accent-btn">Backup ↓</button>
+    </section>
+
+    <section class="overview-grid" aria-label="Daily dashboard overview">
       <div class="overview-card">
         <div class="overview-icon" aria-hidden="true">✓</div>
         <div class="overview-copy">
@@ -696,10 +675,10 @@
           const subtasksHTML = subtasks.map(subtask => `
             <div class="item-row subtask-row">
               <label class="item-label">
-                <input type="checkbox" ${subtask.done ? 'checked' : ''} onchange="toggleWeekSubtask('${d.key}', ${t.id}, ${subtask.id})">
+                <input type="checkbox" ${subtask.done ? 'checked' : ''} aria-label="Mark subtask ${escapeHTML(subtask.text)} ${subtask.done ? 'incomplete' : 'complete'}" onchange="toggleWeekSubtask('${d.key}', ${t.id}, ${subtask.id})">
                 <span class="${subtask.done ? 'done-text' : ''}">${escapeHTML(subtask.text)}</span>
               </label>
-              <button class="subtask-delete" title="Delete subtask" onclick="deleteWeekSubtask('${d.key}', ${t.id}, ${subtask.id})">✕</button>
+              <button class="subtask-delete" title="Delete subtask" aria-label="Delete subtask ${escapeHTML(subtask.text)}" onclick="deleteWeekSubtask('${d.key}', ${t.id}, ${subtask.id})">✕</button>
             </div>
           `).join('');
           const isExpanded = expandedWeekTasks.has(`${d.key}-${t.id}`);
@@ -711,7 +690,7 @@
                   <span class="${t.done ? 'done-text' : ''}">${escapeHTML(t.text)}</span>
                 </label>
                 <div class="week-task-actions">
-                  <button class="subtask-toggle" title="${isExpanded ? 'Hide' : 'Add'} subtasks" aria-label="${isExpanded ? 'Hide' : 'Add'} subtasks" onclick="toggleSubtaskForm('${d.key}', ${t.id})">${isExpanded ? '−' : '+'}</button>
+                  <button class="subtask-toggle" title="${isExpanded ? 'Close subtask entry' : 'Add a subtask'}" aria-label="${isExpanded ? 'Close subtask entry' : 'Add a subtask'}" onclick="toggleSubtaskForm('${d.key}', ${t.id})">${isExpanded ? '−' : '+'}</button>
                   <button class="del-btn" title="Delete task" onclick="deleteWeekTask('${d.key}', ${t.id})">✕</button>
                 </div>
               </div>
@@ -720,6 +699,7 @@
                 <form class="subtask-add-form" onsubmit="addWeekSubtask(event, '${d.key}', ${t.id})">
                   <span class="subtask-entry-mark" aria-hidden="true">↳</span>
                   <input type="text" id="subtask-input-${d.key}-${t.id}" class="subtask-input" placeholder="Add a subtask…" aria-label="Add subtask to ${escapeHTML(t.text)}" autocomplete="off" autocorrect="off" spellcheck="false" onkeydown="handleWeekSubtaskKeydown(event, '${d.key}', ${t.id})">
+                  <button type="submit" class="subtask-add-button">Add</button>
                 </form>
               ` : ''}
             </div>
@@ -883,13 +863,19 @@
     function updateClock() {
       const now = new Date();
       const hr = now.getHours();
-      let greet = 'Good evening, Sarah ✨';
-      if (hr < 12) greet = 'Good morning, Sarah ☀️';
-      else if (hr < 18) greet = 'Good afternoon, Sarah 🌸';
+      let greet = 'Good evening, Sarah';
+      let message = 'Give yourself permission to slow down, Sarah. Every small step still counts.';
+      if (hr < 12) {
+        greet = 'Good morning, Sarah';
+        message = 'A fresh day is yours, Sarah. Start gently, choose what matters, and let the rest follow.';
+      } else if (hr < 18) {
+        greet = 'Good afternoon, Sarah';
+        message = 'You’re making your way through the day, Sarah. Take a breath and celebrate the progress you’ve made.';
+      }
       document.getElementById('greeting').textContent = greet;
-      document.getElementById('overview-greeting').textContent = greet.replace(' ✨', '').replace(' ☀️', '').replace(' 🌸', '');
+      document.getElementById('welcome-message').textContent = message;
       document.getElementById('date-display').textContent = now.toLocaleDateString('en-US', {
-        weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
+        weekday: 'long', month: 'long', day: 'numeric'
       });
     }
     function renderChart() {
@@ -909,8 +895,6 @@
       const weekHrs = (totalMins / 60).toFixed(1);
       document.getElementById('today-hours').textContent = `${todayHrs} hrs`;
       document.getElementById('week-hours').textContent = `${weekHrs} hrs`;
-      document.getElementById('header-hours').textContent = `${weekHrs} hrs focused`;
-
       DAYS.forEach(d => {
         const mins = appData.focusMinutes[d.key] || 0;
         const hrs = (mins / 60).toFixed(1);
@@ -1109,6 +1093,17 @@
 
     updateClock();
     setInterval(updateClock, 60000);
+    const welcomeCard = document.getElementById('welcome-card');
+    if ('IntersectionObserver' in window) {
+      welcomeCard.classList.add('reveal-ready');
+      const welcomeObserver = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          welcomeCard.classList.add('is-visible');
+          welcomeObserver.disconnect();
+        }
+      }, { threshold: 0.2 });
+      welcomeObserver.observe(welcomeCard);
+    }
     loadData();
   </script>
 </body>
