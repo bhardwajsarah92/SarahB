@@ -129,6 +129,7 @@
     .overview-progress::before { content:''; position:absolute; inset:5px; border-radius:50%; background:#fffafd; }
     .overview-progress span { position: relative; z-index:1; font-size:0.68rem; font-weight:700; color:var(--accent-dark); }
     @media (max-width: 1100px) { .overview-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 1100px) { .happenings-list { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 640px) { .overview-grid { grid-template-columns: 1fr; } }
 
     .week-grid-wide { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
@@ -287,12 +288,14 @@
     .hero-quote-label { display: block; margin-bottom: 7px; color: var(--accent-dark); font-size: 0.68rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
     .hero-quote-text { max-width: 980px; font-family: 'Cormorant Garamond', serif; font-size: clamp(1.45rem, 2.2vw, 2rem); font-style: italic; font-weight: 600; line-height: 1.25; color: var(--text-main); }
     .hero-quote-action { position: relative; z-index: 1; }
-    .happenings-card { gap: 12px; }
-    .happenings-form { display: grid; grid-template-columns: 128px 1fr auto; gap: 8px; margin-bottom: 10px; }
+    .happenings-card { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; padding: 14px 16px; background: rgba(255, 248, 250, 0.62); border: 1px solid rgba(216, 117, 144, 0.11); border-radius: 18px; }
+    .happenings-card .card-header { margin-bottom: 0 !important; }
+    .happenings-card .card-title { font-size: 1.05rem; }
+    .happenings-form { display: grid; grid-template-columns: 128px 1fr auto; gap: 8px; }
     .happening-select, .happening-input { background: rgba(255,255,255,0.82); border: 1px solid rgba(216,117,144,0.18); border-radius: 999px; padding: 9px 12px; color: var(--text-main); outline: none; font-family: inherit; font-size: 0.82rem; }
     .happening-select:focus, .happening-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(216,117,144,0.08); }
-    .happenings-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .happening-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; background: rgba(255,255,255,0.68); border: 1px solid rgba(255,255,255,0.9); border-radius: 13px; font-size: 0.82rem; }
+    .happenings-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .happening-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 9px 7px 11px; background: rgba(255,255,255,0.68); border: 1px solid rgba(255,255,255,0.9); border-radius: 12px; font-size: 0.76rem; }
     .happening-row strong { color: var(--accent-dark); margin-right: 7px; }
     @media (max-width: 640px) {
       .daily-muse-hero { grid-template-columns: 1fr; padding: 18px; }
@@ -390,29 +393,27 @@
       </div>
 
       <div class="week-grid-wide" id="week-grid-container"></div>
-    </section>
 
-    <section class="card happenings-card">
-      <div class="card-header" style="margin-bottom:4px;">
-        <div>
-          <h2 class="card-title">Anything happening this week?</h2>
+      <div class="happenings-card">
+        <div class="card-header">
+          <h3 class="card-title">Anything happening this week?</h3>
         </div>
+        <form class="happenings-form" onsubmit="addHappening(event)">
+          <select id="happening-day" class="happening-select" aria-label="Day">
+            <option value="Mon">Monday</option>
+            <option value="Tue">Tuesday</option>
+            <option value="Wed">Wednesday</option>
+            <option value="Thu">Thursday</option>
+            <option value="Fri">Friday</option>
+            <option value="Sat">Saturday</option>
+            <option value="Sun">Sunday</option>
+            <option value="All Week">All week</option>
+          </select>
+          <input type="text" id="happening-input" class="happening-input" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Plans, events, appointments, birthdays, or anything else...">
+          <button type="submit" class="accent-btn">Add</button>
+        </form>
+        <div id="happenings-list" class="happenings-list"></div>
       </div>
-      <form class="happenings-form" onsubmit="addHappening(event)">
-        <select id="happening-day" class="happening-select" aria-label="Day">
-          <option value="Mon">Monday</option>
-          <option value="Tue">Tuesday</option>
-          <option value="Wed">Wednesday</option>
-          <option value="Thu">Thursday</option>
-          <option value="Fri">Friday</option>
-          <option value="Sat">Saturday</option>
-          <option value="Sun">Sunday</option>
-          <option value="All Week">All week</option>
-        </select>
-        <input type="text" id="happening-input" class="happening-input" placeholder="Plans, events, appointments, birthdays, or anything else...">
-        <button type="submit" class="accent-btn">Add</button>
-      </form>
-      <div id="happenings-list" class="happenings-list"></div>
     </section>
 
     <div class="row-two-split">
@@ -686,7 +687,7 @@
               ${isExpanded ? `
                 <form class="subtask-add-form" onsubmit="addWeekSubtask(event, '${d.key}', ${t.id})">
                   <span class="subtask-entry-mark" aria-hidden="true">↳</span>
-                  <input type="text" id="subtask-input-${d.key}-${t.id}" class="subtask-input" placeholder="Add a subtask…" aria-label="Add subtask to ${escapeHTML(t.text)}" onkeydown="handleWeekSubtaskKeydown(event, '${d.key}', ${t.id})">
+                  <input type="text" id="subtask-input-${d.key}-${t.id}" class="subtask-input" placeholder="Add a subtask…" aria-label="Add subtask to ${escapeHTML(t.text)}" autocomplete="off" autocorrect="off" spellcheck="false" onkeydown="handleWeekSubtaskKeydown(event, '${d.key}', ${t.id})">
                 </form>
               ` : ''}
             </div>
@@ -702,7 +703,7 @@
             ${tasksHTML}
             <form class="task-entry-form" onsubmit="addWeekTask(event, '${d.key}')">
               <span class="task-entry-mark" aria-hidden="true"></span>
-              <input type="text" id="input-${d.key}" class="task-entry-input" placeholder="Add a task…" aria-label="Add task for ${d.label}" onkeydown="handleWeekTaskKeydown(event, '${d.key}')">
+              <input type="text" id="input-${d.key}" class="task-entry-input" placeholder="Add a task…" aria-label="Add task for ${d.label}" autocomplete="off" autocorrect="off" spellcheck="false" onkeydown="handleWeekTaskKeydown(event, '${d.key}')">
             </form>
           </div>
           <div class="task-entry-hint">Enter to add · Tab to make a subtask</div>
