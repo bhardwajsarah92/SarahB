@@ -3,49 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sarah B. | Personal Workspace</title>
+  <title>Sarah B. | Signature Workspace</title>
   
-  <!-- Luxury Calligraphy & Editorial Fonts -->
+  <!-- Dramatic Signature Calligraphy & Editorial Fonts -->
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-page: linear-gradient(135deg, #fff6f8 0%, #fce8ed 50%, #f8dce3 100%);
-      --header-bg: rgba(255, 255, 255, 0.85);
-      --card-bg: rgba(255, 255, 255, 0.78);
-      --screen-bg: linear-gradient(145deg, #f9d5df 0%, #f3bac9 45%, #e79fb3 100%);
-      --accent: #d87a93;
-      --accent-dark: #b85671;
-      --soft-pill: #fdf0f3;
-      --text-main: #3a2d31;
-      --text-muted: #8c737a;
-      --border-light: rgba(255, 255, 255, 0.95);
-    }
-
-    body.theme-vanilla {
-      --bg-page: linear-gradient(135deg, #fcfaf7 0%, #f4ede3 50%, #eae0d2 100%);
-      --header-bg: rgba(255, 253, 250, 0.88);
-      --card-bg: rgba(255, 253, 250, 0.8);
-      --screen-bg: linear-gradient(145deg, #eadccf 0%, #dcc8b6 50%, #cbb29c 100%);
-      --accent: #a88d73;
-      --accent-dark: #856b52;
-      --soft-pill: #f7f2eb;
-      --text-main: #383028;
-      --text-muted: #85786b;
-    }
-
-    body.theme-matcha {
-      --bg-page: linear-gradient(135deg, #f6faf6 0%, #e7f1e7 50%, #d8e7d8 100%);
+      --bg-page: linear-gradient(135deg, #fff5f8 0%, #fce6ec 50%, #f7d9e2 100%);
       --header-bg: rgba(255, 255, 255, 0.88);
-      --card-bg: rgba(255, 255, 255, 0.78);
-      --screen-bg: linear-gradient(145deg, #d3e5d2 0%, #b8d3b7 50%, #9cbe9b 100%);
-      --accent: #739971;
-      --accent-dark: #527550;
-      --soft-pill: #eef6ee;
-      --text-main: #293629;
-      --text-muted: #687a68;
+      --card-bg: rgba(255, 255, 255, 0.8);
+      --screen-bg: linear-gradient(145deg, #f8cfd9 0%, #f1b3c4 48%, #e495ab 100%);
+      --accent: #d87590;
+      --accent-dark: #b54f6c;
+      --soft-pill: #fdf0f4;
+      --text-main: #3a2b30;
+      --text-muted: #8c7078;
+      --border-light: rgba(255, 255, 255, 0.96);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -55,7 +31,6 @@
       color: var(--text-main);
       font-family: 'Plus Jakarta Sans', sans-serif;
       min-height: 100vh;
-      transition: background 0.4s ease;
     }
 
     /* Full-Width Horizontal Header Banner */
@@ -65,28 +40,28 @@
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border-light);
-      padding: 14px 36px;
+      padding: 12px 36px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 4px 24px rgba(184, 86, 113, 0.06);
+      box-shadow: 0 4px 24px rgba(181, 79, 108, 0.06);
     }
 
     .brand-signature {
-      font-family: 'Alex Brush', cursive;
-      font-size: 3.1rem;
+      font-family: 'Great Vibes', 'Brush Script MT', cursive;
+      font-size: 3.35rem;
+      font-weight: 400;
       line-height: 1;
       color: var(--accent-dark);
-      letter-spacing: 0.5px;
+      letter-spacing: 1px;
       user-select: none;
+      padding-top: 4px;
     }
 
-    .banner-center {
-      text-align: center;
-    }
+    .banner-center { text-align: center; }
 
     .serif-italic {
       font-family: 'Cormorant Garamond', serif;
@@ -107,24 +82,34 @@
       margin-top: 2px;
     }
 
-    .banner-controls {
+    .banner-right {
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    /* Main Horizontal Bento Workspace */
+    .hours-badge {
+      background: var(--soft-pill);
+      border: 1px solid #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    /* Main Horizontal 3-Column Bento Workspace */
     .workspace-grid {
-      max-width: 1440px;
-      margin: 24px auto;
+      max-width: 1460px;
+      margin: 22px auto;
       padding: 0 28px 32px;
       display: grid;
-      grid-template-columns: 1.15fr 1fr 1fr;
+      grid-template-columns: 1.05fr 1.25fr 0.95fr;
       gap: 22px;
       align-items: stretch;
     }
 
-    @media (max-width: 1050px) {
+    @media (max-width: 680px) {
       .workspace-grid { grid-template-columns: 1fr; }
       .top-banner { flex-direction: column; gap: 10px; padding: 16px; }
     }
@@ -132,7 +117,7 @@
     .col-stack {
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
     }
 
     .card {
@@ -142,7 +127,7 @@
       border: 1px solid var(--border-light);
       border-radius: 26px;
       padding: 22px;
-      box-shadow: 0 12px 32px rgba(184, 86, 113, 0.05);
+      box-shadow: 0 12px 32px rgba(181, 79, 108, 0.05);
       display: flex;
       flex-direction: column;
     }
@@ -162,15 +147,15 @@
       color: var(--text-main);
     }
 
-    /* Flocus Timer Screen Styling */
+    /* Flocus Timer Screen */
     .flocus-screen {
       background: var(--screen-bg);
-      border-radius: 20px;
-      padding: 24px 18px;
+      border-radius: 22px;
+      padding: 22px 18px;
       text-align: center;
       color: #ffffff;
       position: relative;
-      box-shadow: inset 0 2px 12px rgba(255,255,255,0.4), 0 10px 24px rgba(216, 122, 147, 0.22);
+      box-shadow: inset 0 2px 14px rgba(255,255,255,0.45), 0 10px 24px rgba(216, 117, 144, 0.24);
       transition: all 0.35s ease;
     }
 
@@ -186,36 +171,34 @@
       padding: 40px;
     }
 
-    .flocus-screen.fullscreen-active .timer-digits {
-      font-size: 7.5rem;
-    }
+    .flocus-screen.fullscreen-active .timer-digits { font-size: 7.5rem; }
 
     .screen-top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       margin-inline: auto;
+      gap: 6px;
     }
 
     .mode-pills {
       display: flex;
-      gap: 6px;
+      gap: 4px;
       background: rgba(255, 255, 255, 0.25);
       padding: 4px;
       border-radius: 999px;
-      backdrop-filter: blur(8px);
     }
 
     .mode-btn {
       border: none;
       background: transparent;
       color: #fff;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      padding: 5px 12px;
+      padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
       transition: 0.2s;
@@ -224,21 +207,40 @@
     .mode-btn.active {
       background: #ffffff;
       color: var(--accent-dark);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     }
 
     .expand-btn {
       background: rgba(255,255,255,0.28);
       border: 1px solid rgba(255,255,255,0.5);
       color: #fff;
-      font-size: 0.72rem;
-      padding: 5px 11px;
+      font-size: 0.7rem;
+      padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
       font-weight: 500;
     }
 
-    .expand-btn:hover { background: rgba(255,255,255,0.45); }
+    .custom-time-bar {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      margin: 8px auto 4px;
+    }
+
+    .custom-time-bar.show { display: flex; }
+
+    .custom-min-input {
+      width: 72px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: none;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      outline: none;
+    }
 
     .timer-digits {
       font-family: 'Cormorant Garamond', serif;
@@ -247,15 +249,16 @@
       line-height: 1;
       letter-spacing: 2px;
       text-shadow: 0 4px 16px rgba(140, 45, 70, 0.18);
-      margin: 8px 0 4px;
+      margin: 6px 0 4px;
+      cursor: pointer;
     }
 
     .timer-status {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 2.5px;
       opacity: 0.92;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .timer-actions {
@@ -268,35 +271,126 @@
       background: #ffffff;
       color: var(--accent-dark);
       border: none;
-      padding: 9px 24px;
+      padding: 9px 22px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-      transition: 0.2s;
     }
-
-    .btn-white:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
 
     .btn-glass {
       background: rgba(255,255,255,0.25);
       color: #fff;
       border: 1px solid rgba(255,255,255,0.55);
-      padding: 9px 18px;
+      padding: 9px 16px;
       border-radius: 999px;
       font-weight: 500;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
-      transition: 0.2s;
+    }
+    /* Productivity Bar Chart */
+    .chart-wrap {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      height: 120px;
+      padding: 12px 8px 4px;
+      background: var(--soft-pill);
+      border: 1px solid #fff;
+      border-radius: 18px;
+      gap: 8px;
     }
 
-    .btn-glass:hover { background: rgba(255,255,255,0.38); }
-    /* Inputs, Buttons & Lists */
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .bar-fill {
+      width: 100%;
+      max-width: 26px;
+      background: linear-gradient(180deg, var(--accent) 0%, #f1b3c4 100%);
+      border-radius: 8px 8px 4px 4px;
+      min-height: 6px;
+      transition: height 0.4s ease;
+    }
+
+    .bar-day {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .bar-val {
+      font-size: 0.64rem;
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    /* 7-Day Weekly Planner Grid */
+    .week-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .day-box {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid #fff;
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .day-box.sunday-wide {
+      grid-column: span 2;
+    }
+
+    .day-box.today-highlight {
+      border: 1.5px solid var(--accent);
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .day-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .day-textarea {
+      width: 100%;
+      min-height: 58px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--text-main);
+      resize: none;
+      outline: none;
+    }
+
+    .day-box.sunday-wide .day-textarea {
+      min-height: 44px;
+    }
+
+    /* Shared Inputs, Lists & Quotes */
     .pill-input-row {
       display: flex;
       gap: 8px;
-      margin-bottom: 12px;
     }
 
     .soft-input {
@@ -304,25 +398,22 @@
       background: rgba(255, 255, 255, 0.75);
       border: 1px solid #fff;
       border-radius: 999px;
-      padding: 9px 16px;
-      font-size: 0.85rem;
+      padding: 8px 14px;
+      font-size: 0.82rem;
       color: var(--text-main);
       outline: none;
       font-family: inherit;
     }
-
-    .soft-input:focus { border-color: var(--accent); background: #fff; }
 
     .accent-btn {
       background: var(--accent);
       color: #fff;
       border: none;
       border-radius: 999px;
-      padding: 9px 16px;
-      font-size: 0.85rem;
+      padding: 8px 15px;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.2s;
     }
 
     .accent-btn:hover { background: var(--accent-dark); }
@@ -331,65 +422,51 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(255, 255, 255, 0.68);
+      background: rgba(255, 255, 255, 0.7);
       border: 1px solid #fff;
-      padding: 9px 14px;
-      border-radius: 14px;
-      margin-bottom: 8px;
-      font-size: 0.86rem;
+      padding: 8px 12px;
+      border-radius: 13px;
+      margin-bottom: 7px;
+      font-size: 0.83rem;
     }
 
     .item-label {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       flex: 1;
       cursor: pointer;
     }
 
     input[type="checkbox"] {
       accent-color: var(--accent);
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       cursor: pointer;
     }
 
-    .done-text {
-      text-decoration: line-through;
-      opacity: 0.5;
-    }
+    .done-text { text-decoration: line-through; opacity: 0.5; }
 
     .del-btn {
       background: none;
       border: none;
       color: var(--text-muted);
       cursor: pointer;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       opacity: 0.5;
-      padding: 2px 6px;
     }
 
-    .del-btn:hover { opacity: 1; color: var(--accent-dark); }
-
-    .scroll-box {
-      overflow-y: auto;
-      max-height: 230px;
-      padding-right: 4px;
-    }
-
-    /* Aesthetic Muse Quote Box */
     .quote-banner {
       background: var(--soft-pill);
       border: 1px solid #fff;
       border-radius: 18px;
-      padding: 16px 18px;
-      position: relative;
+      padding: 15px 16px;
     }
 
     .quote-text {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       line-height: 1.4;
       color: var(--text-main);
     }
@@ -397,34 +474,23 @@
     .notes-box {
       width: 100%;
       flex: 1;
-      min-height: 170px;
-      background: rgba(255, 255, 255, 0.65);
+      min-height: 130px;
+      background: rgba(255, 255, 255, 0.68);
       border: 1px solid #fff;
       border-radius: 18px;
-      padding: 14px;
+      padding: 13px;
       font-family: inherit;
-      font-size: 0.86rem;
-      line-height: 1.6;
+      font-size: 0.83rem;
+      line-height: 1.55;
       color: var(--text-main);
       resize: none;
       outline: none;
     }
 
-    .notes-box:focus { background: rgba(255,255,255,0.9); }
-
-    .theme-dot {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-    }
-
     .mini-link-btn {
       background: none;
       border: none;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
       cursor: pointer;
       font-family: inherit;
@@ -435,48 +501,49 @@
 </head>
 <body>
 
-  <!-- FULL-WIDTH HORIZONTAL CURSIVE HEADER -->
+  <!-- FULL-WIDTH HORIZONTAL CURSIVE BRAND HEADER -->
   <header class="top-banner">
     <div class="brand-signature">Sarah B.</div>
     
     <div class="banner-center">
-      <div id="greeting" class="serif-italic banner-greeting">Good morning, Sarah ✨</div>
+      <div id="greeting" class="serif-italic banner-greeting">Good evening, Sarah ✨</div>
       <div id="date-display" class="banner-date"></div>
     </div>
 
-    <div class="banner-controls">
-      <div style="display:flex; align-items:center; gap:7px; background:var(--soft-pill); padding:6px 12px; border-radius:999px; border:1px solid #fff;">
-        <span style="font-size:0.75rem; color:var(--text-muted); font-weight:500;">Vibe</span>
-        <button class="theme-dot" style="background:#f3bac9;" onclick="setTheme('theme-pink')" title="Soft Pink"></button>
-        <button class="theme-dot" style="background:#dcc8b6;" onclick="setTheme('theme-vanilla')" title="Vanilla Cream"></button>
-        <button class="theme-dot" style="background:#b8d3b7;" onclick="setTheme('theme-matcha')" title="Matcha"></button>
-      </div>
-      <button onclick="exportData()" class="accent-btn" style="padding:7px 15px; font-size:0.78rem;">Backup ↓</button>
+    <div class="banner-right">
+      <div class="hours-badge" id="header-hours">0.0 hrs focused</div>
+      <button onclick="exportData()" class="accent-btn">Backup ↓</button>
     </div>
   </header>
   <!-- HORIZONTAL 3-COLUMN WORKSPACE -->
   <main class="workspace-grid">
 
-    <!-- COLUMN 1: FLOCUS TIMER SCREEN + SPOTIFY -->
+    <!-- COLUMN 1: CUSTOMIZABLE FLOCUS TIMER + PRODUCTIVITY GRAPH -->
     <div class="col-stack">
       <section class="card">
         <div class="card-header">
           <h2 class="card-title">Focus Studio</h2>
-          <span style="font-size:0.75rem; color:var(--text-muted);">Flocus Mode</span>
+          <span style="font-size:0.74rem; color:var(--text-muted);">Click Custom for any mins</span>
         </div>
 
-        <!-- ACTUAL FLOCUS TIMER SCREEN -->
         <div id="flocus-screen" class="flocus-screen">
           <div class="screen-top-bar">
             <div class="mode-pills">
-              <button class="mode-btn active" id="mode-25" onclick="setTimerMode(25, 'Deep Focus', this)">Focus</button>
-              <button class="mode-btn" id="mode-5" onclick="setTimerMode(5, 'Soft Reset', this)">Short</button>
-              <button class="mode-btn" id="mode-15" onclick="setTimerMode(15, 'Recharge', this)">Long</button>
+              <button class="mode-btn active" onclick="setTimerMode(25, 'Deep Focus', this)">25m</button>
+              <button class="mode-btn" onclick="setTimerMode(60, 'Power Hour', this)">60m</button>
+              <button class="mode-btn" onclick="setTimerMode(10, 'Quick Sprint', this)">10m</button>
+              <button class="mode-btn" onclick="toggleCustomInput(this)">Custom</button>
             </div>
-            <button class="expand-btn" id="fullscreen-btn" onclick="toggleFocusScreen()">⤢ Full Screen</button>
+            <button class="expand-btn" id="fullscreen-btn" onclick="toggleFocusScreen()">⤢ Full</button>
           </div>
 
-          <div id="timer-display" class="timer-digits">25:00</div>
+          <!-- Custom Minutes Input Bar -->
+          <div id="custom-time-bar" class="custom-time-bar">
+            <input type="number" id="custom-mins-input" class="custom-min-input" min="1" max="240" placeholder="Mins">
+            <button class="btn-white" style="padding:5px 12px; font-size:0.75rem;" onclick="applyCustomMinutes()">Set</button>
+          </div>
+
+          <div id="timer-display" class="timer-digits" onclick="toggleCustomInput()" title="Click to set custom minutes">25:00</div>
           <div id="timer-label" class="timer-status">Deep Focus</div>
 
           <div class="timer-actions">
@@ -486,55 +553,66 @@
         </div>
       </section>
 
-      <!-- SPOTIFY STUDY PLAYER -->
-      <section class="card" style="padding:18px;">
-        <div class="card-header" style="margin-bottom:10px;">
-          <h2 class="card-title" style="font-size:1.35rem;">Ambient Soundscape</h2>
-          <span style="font-size:0.72rem; color:var(--text-muted);">Lo-Fi & Chill</span>
-        </div>
-        <iframe style="border-radius:16px;" src="https://spotify.com" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-      </section>
-    </div>
-
-    <!-- COLUMN 2: TOP 3 PRIORITIES + MASTER TO-DO LIST -->
-    <div class="col-stack">
-      <section class="card">
-        <div class="card-header">
-          <h2 class="card-title">Today's Top 3</h2>
-          <span style="font-size:0.75rem; color:var(--text-muted);">Non-Negotiables</span>
-        </div>
-        <div>
-          <div class="item-row">
-            <input type="checkbox" id="top3-check-0" onchange="saveAll()">
-            <input type="text" id="top3-text-0" placeholder="Main priority #1..." oninput="saveAll()" style="border:none; background:transparent; flex:1; margin-left:10px; font-size:0.88rem; outline:none; color:var(--text-main);">
-          </div>
-          <div class="item-row">
-            <input type="checkbox" id="top3-check-1" onchange="saveAll()">
-            <input type="text" id="top3-text-1" placeholder="Main priority #2..." oninput="saveAll()" style="border:none; background:transparent; flex:1; margin-left:10px; font-size:0.88rem; outline:none; color:var(--text-main);">
-          </div>
-          <div class="item-row" style="margin-bottom:0;">
-            <input type="checkbox" id="top3-check-2" onchange="saveAll()">
-            <input type="text" id="top3-text-2" placeholder="Main priority #3..." oninput="saveAll()" style="border:none; background:transparent; flex:1; margin-left:10px; font-size:0.88rem; outline:none; color:var(--text-main);">
-          </div>
-        </div>
-      </section>
-
+      <!-- PRODUCTIVITY HOURS GRAPH -->
       <section class="card" style="flex:1;">
         <div class="card-header">
-          <h2 class="card-title">Action List</h2>
-          <button class="mini-link-btn" onclick="clearCompletedTasks()">Clear done</button>
+          <h2 class="card-title">Focus Analytics</h2>
+          <button class="mini-link-btn" onclick="logManualSession()">+ Log 30m</button>
         </div>
 
-        <form class="pill-input-row" onsubmit="addTask(event)">
-          <input type="text" id="new-task-input" class="soft-input" placeholder="Add a task...">
-          <button type="submit" class="accent-btn">+</button>
-        </form>
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:0.8rem;">
+          <span>Today: <strong id="today-hours" style="color:var(--accent-dark);">0.0 hrs</strong></span>
+          <span>This Week: <strong id="week-hours" style="color:var(--accent-dark);">0.0 hrs</strong></span>
+        </div>
 
-        <div id="task-list" class="scroll-box"></div>
+        <div class="chart-wrap" id="productivity-chart">
+          <!-- Bars populate dynamically -->
+        </div>
       </section>
     </div>
 
-    <!-- COLUMN 3: DAILY MUSE QUOTE + RITUALS + BRAIN DUMP -->
+    <!-- COLUMN 2: FULL 7-DAY WEEKLY PLANNER -->
+    <div class="col-stack">
+      <section class="card" style="flex:1;">
+        <div class="card-header">
+          <h2 class="card-title">Weekly Edit (Mon – Sun)</h2>
+          <button class="mini-link-btn" onclick="clearWeek()">Clear week</button>
+        </div>
+
+        <div class="week-grid">
+          <div class="day-box" id="box-Mon">
+            <div class="day-label">Monday</div>
+            <textarea id="week-Mon" class="day-textarea" placeholder="• Priorities & plans..." oninput="saveAll()"></textarea>
+          </div>
+          <div class="day-box" id="box-Tue">
+            <div class="day-label">Tuesday</div>
+            <textarea id="week-Tue" class="day-textarea" placeholder="• Priorities & plans..." oninput="saveAll()"></textarea>
+          </div>
+          <div class="day-box" id="box-Wed">
+            <div class="day-label">Wednesday</div>
+            <textarea id="week-Wed" class="day-textarea" placeholder="• Priorities & plans..." oninput="saveAll()"></textarea>
+          </div>
+          <div class="day-box" id="box-Thu">
+            <div class="day-label">Thursday</div>
+            <textarea id="week-Thu" class="day-textarea" placeholder="• Priorities & plans..." oninput="saveAll()"></textarea>
+          </div>
+          <div class="day-box" id="box-Fri">
+            <div class="day-label">Friday</div>
+            <textarea id="week-Fri" class="day-textarea" placeholder="• Priorities & plans..." oninput="saveAll()"></textarea>
+          </div>
+          <div class="day-box" id="box-Sat">
+            <div class="day-label">Saturday</div>
+            <textarea id="week-Sat" class="day-textarea" placeholder="• Weekend plans..." oninput="saveAll()"></textarea>
+          </div>
+          <div class="day-box sunday-wide" id="box-Sun">
+            <div class="day-label">Sunday Reset</div>
+            <textarea id="week-Sun" class="day-textarea" placeholder="• Self-care, meal prep & planning for the week ahead..." oninput="saveAll()"></textarea>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- COLUMN 3: DAILY MUSE + DAILY RITUALS + BRAIN DUMP -->
     <div class="col-stack">
       <section class="card">
         <div class="card-header" style="margin-bottom:10px;">
@@ -542,7 +620,7 @@
           <button class="mini-link-btn" onclick="nextQuote()">New quote ↻</button>
         </div>
         <div class="quote-banner">
-          <p id="quote-display" class="quote-text">"Romanticize your life, protect your peace, and watch everything align."</p>
+          <p id="quote-display" class="quote-text">“Soft heart, sharp mind, disciplined habits.”</p>
         </div>
       </section>
 
@@ -552,10 +630,10 @@
           <button class="mini-link-btn" onclick="resetHabits()">Reset day</button>
         </div>
 
-        <div id="habit-list" class="scroll-box" style="max-height:150px; margin-bottom:10px;"></div>
+        <div id="habit-list" style="max-height:135px; overflow-y:auto; margin-bottom:10px;"></div>
 
-        <form class="pill-input-row" style="margin-bottom:0;" onsubmit="addHabit(event)">
-          <input type="text" id="new-habit-input" class="soft-input" placeholder="Add ritual (e.g. Matcha, Pilates)...">
+        <form class="pill-input-row" onsubmit="addHabit(event)">
+          <input type="text" id="new-habit-input" class="soft-input" placeholder="Add ritual (e.g. Pilates)...">
           <button type="submit" class="accent-btn">Add</button>
         </form>
       </section>
@@ -563,7 +641,7 @@
       <section class="card" style="flex:1;">
         <div class="card-header" style="margin-bottom:10px;">
           <h2 class="card-title">Brain Dump</h2>
-          <span id="save-indicator" style="font-size:0.75rem; color:var(--text-muted);">Saved ✓</span>
+          <span id="save-indicator" style="font-size:0.74rem; color:var(--text-muted);">Saved ✓</span>
         </div>
         <textarea id="notes-area" class="notes-box" placeholder="Write thoughts, aesthetic ideas, wishlists, or reminders..."></textarea>
       </section>
@@ -571,30 +649,22 @@
 
   </main>
   <script>
-    const STORAGE_KEY = 'sarah_b_luxury_os_v2';
+    const STORAGE_KEY = 'sarah_b_signature_os_v3';
+    const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
     const AESTHETIC_QUOTES = [
-      "“Romanticize your life, protect your peace, and watch everything align.”",
-      "“She believed she could, so she made a checklist, lit a candle, and got it done.”",
       "“Soft heart, sharp mind, disciplined habits.”",
-      "“Everything meant for you will never require you to beg for it.”",
+      "“Romanticize your life, protect your peace, and watch everything align.”",
+      "“She believed she could, so she made a plan, lit a candle, and got it done.”",
       "“Small daily rituals create the life you dream about.”",
       "“Be obsessed with your own growth, peace, and energy.”",
       "“Grace in her heart, fire in her soul, clarity in her plans.”"
     ];
 
     let appData = {
-      theme: 'theme-pink',
       quoteIndex: 0,
-      top3: [
-        { text: '', done: false },
-        { text: '', done: false },
-        { text: '', done: false }
-      ],
-      tasks: [
-        { id: 1, text: 'Organize my week with a matcha ✨', done: false },
-        { id: 2, text: 'Finish priority study/work block', done: false }
-      ],
+      weekPlan: { Mon: '', Tue: '', Wed: '', Thu: '', Fri: '', Sat: '', Sun: '' },
+      focusMinutes: { Mon: 0, Tue: 0, Wed: 0, Thu: 0, Fri: 0, Sat: 0, Sun: 0 },
       habits: [
         { id: 1, text: 'Morning skincare & SPF', done: false },
         { id: 2, text: '30 mins movement / Pilates', done: false },
@@ -603,22 +673,32 @@
       notes: ''
     };
 
+    function getTodayShort() {
+      const map = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      return map[new Date().getDay()];
+    }
+
     function loadData() {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        try { appData = { ...appData, ...JSON.parse(saved) }; } catch (e) {}
+        try {
+          const parsed = JSON.parse(saved);
+          appData = {
+            ...appData,
+            ...parsed,
+            weekPlan: { ...appData.weekPlan, ...(parsed.weekPlan || {}) },
+            focusMinutes: { ...appData.focusMinutes, ...(parsed.focusMinutes || {}) }
+          };
+        } catch (e) {}
       }
       applyDataToUI();
     }
 
     function saveAll() {
       appData.notes = document.getElementById('notes-area').value;
-      for (let i = 0; i < 3; i++) {
-        appData.top3[i] = {
-          text: document.getElementById(`top3-text-${i}`).value,
-          done: document.getElementById(`top3-check-${i}`).checked
-        };
-      }
+      DAYS.forEach(d => {
+        appData.weekPlan[d] = document.getElementById(`week-${d}`).value;
+      });
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
       const ind = document.getElementById('save-indicator');
       ind.textContent = 'Saving...';
@@ -626,32 +706,32 @@
     }
 
     function applyDataToUI() {
-      document.body.className = appData.theme || 'theme-pink';
       document.getElementById('quote-display').textContent = AESTHETIC_QUOTES[appData.quoteIndex % AESTHETIC_QUOTES.length];
       document.getElementById('notes-area').value = appData.notes || '';
 
-      for (let i = 0; i < 3; i++) {
-        const item = appData.top3[i] || { text: '', done: false };
-        const txt = document.getElementById(`top3-text-${i}`);
-        const chk = document.getElementById(`top3-check-${i}`);
-        txt.value = item.text;
-        chk.checked = item.done;
-        txt.style.textDecoration = item.done ? 'line-through' : 'none';
-        txt.style.opacity = item.done ? '0.5' : '1';
-      }
-      renderTasks();
-      renderHabits();
-    }
+      const today = getTodayShort();
+      DAYS.forEach(d => {
+        document.getElementById(`week-${d}`).value = appData.weekPlan[d] || '';
+        const box = document.getElementById(`box-${d}`);
+        if (d === today) box.classList.add('today-highlight');
+      });
 
-    function setTheme(theme) {
-      appData.theme = theme;
-      document.body.className = theme;
-      saveAll();
+      renderHabits();
+      renderChart();
     }
 
     function nextQuote() {
       appData.quoteIndex = (appData.quoteIndex + 1) % AESTHETIC_QUOTES.length;
       document.getElementById('quote-display').textContent = AESTHETIC_QUOTES[appData.quoteIndex];
+      saveAll();
+    }
+
+    function clearWeek() {
+      if (!confirm('Clear all 7 days of your weekly planner?')) return;
+      DAYS.forEach(d => {
+        appData.weekPlan[d] = '';
+        document.getElementById(`week-${d}`).value = '';
+      });
       saveAll();
     }
 
@@ -667,53 +747,52 @@
       });
     }
 
-    /* Tasks */
-    function renderTasks() {
-      const box = document.getElementById('task-list');
-      box.innerHTML = '';
-      appData.tasks.forEach(t => {
-        const div = document.createElement('div');
-        div.className = 'item-row';
-        div.innerHTML = `
-          <label class="item-label">
-            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})">
-            <span class="${t.done ? 'done-text' : ''}">${escapeHTML(t.text)}</span>
-          </label>
-          <button class="del-btn" onclick="deleteTask(${t.id})">✕</button>
+    /* Productivity Chart */
+    function renderChart() {
+      const chart = document.getElementById('productivity-chart');
+      chart.innerHTML = '';
+      const today = getTodayShort();
+      let totalMins = 0;
+      let maxMins = 60;
+
+      DAYS.forEach(d => {
+        const m = appData.focusMinutes[d] || 0;
+        totalMins += m;
+        if (m > maxMins) maxMins = m;
+      });
+
+      const todayHrs = ((appData.focusMinutes[today] || 0) / 60).toFixed(1);
+      const weekHrs = (totalMins / 60).toFixed(1);
+      document.getElementById('today-hours').textContent = `${todayHrs} hrs`;
+      document.getElementById('week-hours').textContent = `${weekHrs} hrs`;
+      document.getElementById('header-hours').textContent = `${weekHrs} hrs focused`;
+
+      DAYS.forEach(d => {
+        const mins = appData.focusMinutes[d] || 0;
+        const hrs = (mins / 60).toFixed(1);
+        const pct = Math.max(8, Math.round((mins / maxMins) * 100));
+
+        const col = document.createElement('div');
+        col.className = 'bar-col';
+        col.innerHTML = `
+          <span class="bar-val">${mins > 0 ? hrs + 'h' : ''}</span>
+          <div class="bar-fill" style="height:${pct}%; opacity:${d === today ? '1' : '0.68'};"></div>
+          <span class="bar-day" style="${d === today ? 'color:var(--accent-dark); font-weight:700;' : ''}">${d}</span>
         `;
-        box.appendChild(div);
+        chart.appendChild(col);
       });
     }
 
-    function addTask(e) {
-      e.preventDefault();
-      const inp = document.getElementById('new-task-input');
-      if (!inp.value.trim()) return;
-      appData.tasks.unshift({ id: Date.now(), text: inp.value.trim(), done: false });
-      inp.value = '';
+    function addFocusedMinutes(mins) {
+      const today = getTodayShort();
+      appData.focusMinutes[today] = (appData.focusMinutes[today] || 0) + mins;
       saveAll();
-      renderTasks();
+      renderChart();
     }
 
-    function toggleTask(id) {
-      const t = appData.tasks.find(x => x.id === id);
-      if (t) t.done = !t.done;
-      saveAll();
-      renderTasks();
+    function logManualSession() {
+      addFocusedMinutes(30);
     }
-
-    function deleteTask(id) {
-      appData.tasks = appData.tasks.filter(x => x.id !== id);
-      saveAll();
-      renderTasks();
-    }
-
-    function clearCompletedTasks() {
-      appData.tasks = appData.tasks.filter(x => !x.done);
-      saveAll();
-      renderTasks();
-    }
-
     /* Habits */
     function renderHabits() {
       const box = document.getElementById('habit-list');
@@ -761,9 +840,9 @@
       renderHabits();
     }
 
-    /* Flocus Timer & Full-Screen Screen Mode */
+    /* Customizable Flocus Timer */
+    let currentSessionMins = 25;
     let timerSeconds = 25 * 60;
-    let initialSeconds = 25 * 60;
     let timerInterval = null;
 
     function updateTimerDisplay() {
@@ -775,12 +854,36 @@
     function setTimerMode(mins, label, btnEl) {
       clearInterval(timerInterval);
       timerInterval = null;
-      initialSeconds = mins * 60;
-      timerSeconds = initialSeconds;
+      currentSessionMins = mins;
+      timerSeconds = mins * 60;
       document.getElementById('timer-label').textContent = label;
       document.getElementById('start-btn').textContent = 'Start Session';
+      document.getElementById('custom-time-bar').classList.remove('show');
       document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
+      updateTimerDisplay();
+    }
+
+    function toggleCustomInput(btnEl) {
+      const bar = document.getElementById('custom-time-bar');
+      bar.classList.toggle('show');
+      if (btnEl) {
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+      document.getElementById('custom-mins-input').focus();
+    }
+
+    function applyCustomMinutes() {
+      const val = parseInt(document.getElementById('custom-mins-input').value, 10);
+      if (!val || val < 1 || val > 240) return;
+      clearInterval(timerInterval);
+      timerInterval = null;
+      currentSessionMins = val;
+      timerSeconds = val * 60;
+      document.getElementById('timer-label').textContent = `Custom ${val}m Focus`;
+      document.getElementById('start-btn').textContent = 'Start Session';
+      document.getElementById('custom-time-bar').classList.remove('show');
       updateTimerDisplay();
     }
 
@@ -800,7 +903,8 @@
             clearInterval(timerInterval);
             timerInterval = null;
             btn.textContent = 'Start Session';
-            alert('Session complete, Sarah! ✨');
+            addFocusedMinutes(currentSessionMins);
+            alert(`Amazing job, Sarah! ${currentSessionMins} minutes logged to your Focus Analytics ✨`);
           }
         }, 1000);
       }
@@ -809,7 +913,7 @@
     function resetTimer() {
       clearInterval(timerInterval);
       timerInterval = null;
-      timerSeconds = initialSeconds;
+      timerSeconds = currentSessionMins * 60;
       document.getElementById('start-btn').textContent = 'Start Session';
       updateTimerDisplay();
     }
@@ -818,7 +922,7 @@
       const screen = document.getElementById('flocus-screen');
       const btn = document.getElementById('fullscreen-btn');
       screen.classList.toggle('fullscreen-active');
-      btn.textContent = screen.classList.contains('fullscreen-active') ? '✕ Exit Screen' : '⤢ Full Screen';
+      btn.textContent = screen.classList.contains('fullscreen-active') ? '✕ Exit' : '⤢ Full';
     }
 
     function exportData() {
@@ -836,9 +940,6 @@
     }
 
     document.getElementById('notes-area').addEventListener('input', saveAll);
-    for (let i = 0; i < 3; i++) {
-      document.getElementById(`top3-check-${i}`).addEventListener('change', applyDataToUI);
-    }
 
     updateClock();
     setInterval(updateClock, 60000);
