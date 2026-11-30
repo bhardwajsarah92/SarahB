@@ -3,250 +3,602 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sarah B | Aesthetic Life OS</title>
+  <title>Sarah B. | Personal Workspace</title>
   
-  <!-- Aesthetic Google Fonts -->
+  <!-- Luxury Calligraphy & Editorial Fonts -->
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=La+Belle+Aurore&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  
-  <!-- Tailwind CSS -->
-  <script src="https://tailwindcss.com"></script>
+  <link href="https://googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #f7ecee 50%, #f3e7e9 100%);
-      --card-bg: rgba(255, 255, 255, 0.72);
-      --accent: #d48c9e;
-      --accent-dark: #b86b7f;
-      --text-main: #3d3436;
-      --text-muted: #8a797d;
+      --bg-page: linear-gradient(135deg, #fff6f8 0%, #fce8ed 50%, #f8dce3 100%);
+      --header-bg: rgba(255, 255, 255, 0.85);
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --screen-bg: linear-gradient(145deg, #f9d5df 0%, #f3bac9 45%, #e79fb3 100%);
+      --accent: #d87a93;
+      --accent-dark: #b85671;
+      --soft-pill: #fdf0f3;
+      --text-main: #3a2d31;
+      --text-muted: #8c737a;
+      --border-light: rgba(255, 255, 255, 0.95);
     }
 
     body.theme-vanilla {
-      --bg-gradient: linear-gradient(135deg, #fcfaf7 0%, #f5efe6 50%, #ebe3d5 100%);
-      --card-bg: rgba(255, 253, 250, 0.78);
-      --accent: #b0987e;
-      --accent-dark: #8c755c;
-      --text-main: #3b352f;
-      --text-muted: #877d72;
+      --bg-page: linear-gradient(135deg, #fcfaf7 0%, #f4ede3 50%, #eae0d2 100%);
+      --header-bg: rgba(255, 253, 250, 0.88);
+      --card-bg: rgba(255, 253, 250, 0.8);
+      --screen-bg: linear-gradient(145deg, #eadccf 0%, #dcc8b6 50%, #cbb29c 100%);
+      --accent: #a88d73;
+      --accent-dark: #856b52;
+      --soft-pill: #f7f2eb;
+      --text-main: #383028;
+      --text-muted: #85786b;
     }
 
     body.theme-matcha {
-      --bg-gradient: linear-gradient(135deg, #f7faf7 0%, #ebf3eb 50%, #dde8dd 100%);
-      --card-bg: rgba(255, 255, 255, 0.75);
-      --accent: #7fa07d;
-      --accent-dark: #5e7e5c;
-      --text-main: #2e382e;
-      --text-muted: #6f7d6f;
+      --bg-page: linear-gradient(135deg, #f6faf6 0%, #e7f1e7 50%, #d8e7d8 100%);
+      --header-bg: rgba(255, 255, 255, 0.88);
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --screen-bg: linear-gradient(145deg, #d3e5d2 0%, #b8d3b7 50%, #9cbe9b 100%);
+      --accent: #739971;
+      --accent-dark: #527550;
+      --soft-pill: #eef6ee;
+      --text-main: #293629;
+      --text-muted: #687a68;
     }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      background: var(--bg-gradient);
+      background: var(--bg-page);
       color: var(--text-main);
       font-family: 'Plus Jakarta Sans', sans-serif;
       min-height: 100vh;
-      transition: background 0.5s ease;
+      transition: background 0.4s ease;
     }
 
-    .signature-font { font-family: 'La Belle Aurore', cursive; }
-    .serif-font { font-family: 'Cormorant Garamond', serif; }
+    /* Full-Width Horizontal Header Banner */
+    .top-banner {
+      width: 100%;
+      background: var(--header-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 14px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 24px rgba(184, 86, 113, 0.06);
+    }
 
-    .glass-card {
+    .brand-signature {
+      font-family: 'Alex Brush', cursive;
+      font-size: 3.1rem;
+      line-height: 1;
+      color: var(--accent-dark);
+      letter-spacing: 0.5px;
+      user-select: none;
+    }
+
+    .banner-center {
+      text-align: center;
+    }
+
+    .serif-italic {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+    }
+
+    .banner-greeting {
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .banner-date {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .banner-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Main Horizontal Bento Workspace */
+    .workspace-grid {
+      max-width: 1440px;
+      margin: 24px auto;
+      padding: 0 28px 32px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1050px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+      .top-banner { flex-direction: column; gap: 10px; padding: 16px; }
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .card {
       background: var(--card-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
-      border-radius: 24px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-light);
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: 0 12px 32px rgba(184, 86, 113, 0.05);
+      display: flex;
+      flex-direction: column;
     }
 
-    .glass-card:hover { box-shadow: 0 14px 35px rgba(0, 0, 0, 0.05); }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* Flocus Timer Screen Styling */
+    .flocus-screen {
+      background: var(--screen-bg);
+      border-radius: 20px;
+      padding: 24px 18px;
+      text-align: center;
+      color: #ffffff;
+      position: relative;
+      box-shadow: inset 0 2px 12px rgba(255,255,255,0.4), 0 10px 24px rgba(216, 122, 147, 0.22);
+      transition: all 0.35s ease;
+    }
+
+    .flocus-screen.fullscreen-active {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      border-radius: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+
+    .flocus-screen.fullscreen-active .timer-digits {
+      font-size: 7.5rem;
+    }
+
+    .screen-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      width: 100%;
+      max-width: 440px;
+      margin-inline: auto;
+    }
+
+    .mode-pills {
+      display: flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.25);
+      padding: 4px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .mode-btn.active {
+      background: #ffffff;
+      color: var(--accent-dark);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .expand-btn {
+      background: rgba(255,255,255,0.28);
+      border: 1px solid rgba(255,255,255,0.5);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .expand-btn:hover { background: rgba(255,255,255,0.45); }
+
+    .timer-digits {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4.8rem;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 2px;
+      text-shadow: 0 4px 16px rgba(140, 45, 70, 0.18);
+      margin: 8px 0 4px;
+    }
+
+    .timer-status {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      opacity: 0.92;
+      margin-bottom: 18px;
+    }
+
+    .timer-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--accent-dark);
+      border: none;
+      padding: 9px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: 0.2s;
+    }
+
+    .btn-white:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+
+    .btn-glass {
+      background: rgba(255,255,255,0.25);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.55);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-glass:hover { background: rgba(255,255,255,0.38); }
+    /* Inputs, Buttons & Lists */
+    .pill-input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .soft-input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid #fff;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      outline: none;
+      font-family: inherit;
+    }
+
+    .soft-input:focus { border-color: var(--accent); background: #fff; }
 
     .accent-btn {
-      background-color: var(--accent);
-      color: white;
-      transition: all 0.2s ease;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
     }
 
-    .accent-btn:hover {
-      background-color: var(--accent-dark);
-      transform: translateY(-1px);
+    .accent-btn:hover { background: var(--accent-dark); }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid #fff;
+      padding: 9px 14px;
+      border-radius: 14px;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
     }
 
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 10px; }
+    .item-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .done-text {
+      text-decoration: line-through;
+      opacity: 0.5;
+    }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.8rem;
+      opacity: 0.5;
+      padding: 2px 6px;
+    }
+
+    .del-btn:hover { opacity: 1; color: var(--accent-dark); }
+
+    .scroll-box {
+      overflow-y: auto;
+      max-height: 230px;
+      padding-right: 4px;
+    }
+
+    /* Aesthetic Muse Quote Box */
+    .quote-banner {
+      background: var(--soft-pill);
+      border: 1px solid #fff;
+      border-radius: 18px;
+      padding: 16px 18px;
+      position: relative;
+    }
+
+    .quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      line-height: 1.4;
+      color: var(--text-main);
+    }
+
+    .notes-box {
+      width: 100%;
+      flex: 1;
+      min-height: 170px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid #fff;
+      border-radius: 18px;
+      padding: 14px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: var(--text-main);
+      resize: none;
+      outline: none;
+    }
+
+    .notes-box:focus { background: rgba(255,255,255,0.9); }
+
+    .theme-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .mini-link-btn {
+      background: none;
+      border: none;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .mini-link-btn:hover { color: var(--accent-dark); text-decoration: underline; }
   </style>
 </head>
-<body class="p-4 md:p-8 selection:bg-pink-200">
+<body>
 
-  <div class="max-w-7xl mx-auto space-y-6">
+  <!-- FULL-WIDTH HORIZONTAL CURSIVE HEADER -->
+  <header class="top-banner">
+    <div class="brand-signature">Sarah B.</div>
     
-    <!-- HEADER -->
-    <header class="glass-card px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-4">
-        <h1 class="signature-font text-4xl md:text-5xl pt-2 select-none" style="color: var(--accent-dark);">
-          Sarah B
-        </h1>
-        <div class="h-8 w-[1px] bg-black/10 hidden md:block"></div>
-        <div>
-          <p id="greeting" class="serif-font italic text-2xl font-medium">Good morning, Sarah ✨</p>
-          <p id="date-display" class="text-xs uppercase tracking-widest" style="color: var(--text-muted);"></p>
-        </div>
-      </div>
-
-      <!-- Theme Switcher & Backup Controls -->
-      <div class="flex items-center gap-3 flex-wrap justify-center">
-        <div class="flex items-center gap-1.5 bg-white/60 px-3 py-1.5 rounded-full border border-white">
-          <span class="text-xs font-medium mr-1" style="color: var(--text-muted);">Vibe:</span>
-          <button onclick="setTheme('theme-pink')" class="w-4 h-4 rounded-full bg-[#e8b4c2] border border-white shadow-sm hover:scale-110 transition" title="Coquette Pink"></button>
-          <button onclick="setTheme('theme-vanilla')" class="w-4 h-4 rounded-full bg-[#d6c5b3] border border-white shadow-sm hover:scale-110 transition" title="Vanilla Cream"></button>
-          <button onclick="setTheme('theme-matcha')" class="w-4 h-4 rounded-full bg-[#a6c4a4] border border-white shadow-sm hover:scale-110 transition" title="Matcha Latte"></button>
-        </div>
-        <button onclick="exportData()" class="text-xs bg-white/70 hover:bg-white px-3.5 py-2 rounded-full border border-white transition font-medium">
-          Save Backup ↓
-        </button>
-      </div>
-    </header>
-
-    <!-- MAIN BENTO GRID -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      
-      <!-- LEFT COLUMN (4 cols): Flocus Timer & Spotify -->
-      <div class="lg:col-span-4 space-y-6">
-        
-        <!-- Flocus-Style Pomodoro Timer -->
-        <div class="glass-card p-6 text-center space-y-4">
-          <div class="flex justify-center gap-2 text-xs font-medium">
-            <button onclick="setTimerMode(25, 'Deep Work Mode')" class="px-3 py-1 rounded-full bg-white shadow-sm">Focus</button>
-            <button onclick="setTimerMode(5, 'Short Break')" class="px-3 py-1 rounded-full hover:bg-white/60">Short Break</button>
-            <button onclick="setTimerMode(15, 'Reset & Rest')" class="px-3 py-1 rounded-full hover:bg-white/60">Long Break</button>
-          </div>
-
-          <div class="py-2">
-            <div id="timer-display" class="serif-font text-6xl md:text-7xl font-semibold tracking-tight">25:00</div>
-            <p id="timer-label" class="text-xs uppercase tracking-widest mt-1" style="color: var(--text-muted);">Deep Work Mode</p>
-          </div>
-
-          <div class="flex justify-center gap-3">
-            <button onclick="toggleTimer()" id="start-btn" class="accent-btn px-7 py-2.5 rounded-full text-sm font-medium shadow-sm">
-              Start Focus
-            </button>
-            <button onclick="resetTimer()" class="px-5 py-2.5 rounded-full text-sm font-medium bg-white/70 hover:bg-white transition">
-              Reset
-            </button>
-          </div>
-        </div>
-
-        <!-- Daily Affirmation & Intention -->
-        <div class="glass-card p-6 space-y-2">
-          <div class="flex items-center justify-between">
-            <h2 class="serif-font italic text-xl font-semibold">Daily Intention & Mantra</h2>
-            <span class="text-xs" style="color: var(--text-muted);">Auto-saved</span>
-          </div>
-          <textarea id="affirmation-box" rows="2" placeholder="Write your main energy or manifestation for today..."
-            class="w-full bg-white/50 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-pink-200/50 resize-none border border-white/60"></textarea>
-        </div>
-
-        <!-- Aesthetic Playlist Embed -->
-        <div class="glass-card p-4 overflow-hidden">
-          <p class="text-xs uppercase tracking-widest mb-3 px-2" style="color: var(--text-muted);">Study & Glow Soundtrack</p>
-          <iframe style="border-radius:16px" src="https://spotify.com" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-        </div>
-
-      </div>
-      <!-- MIDDLE COLUMN (4 cols): Notion-Style Tasks & Top 3 -->
-      <div class="lg:col-span-4 space-y-6">
-        
-        <!-- Top 3 Non-Negotiables -->
-        <div class="glass-card p-6 space-y-4">
-          <h2 class="serif-font italic text-2xl font-semibold">Today's Top 3 Priorities</h2>
-          <div class="space-y-2.5" id="top3-container">
-            <div class="flex items-center gap-3 bg-white/60 px-3.5 py-2.5 rounded-xl border border-white">
-              <input type="checkbox" id="top3-check-0" class="w-4 h-4 rounded accent-pink-400 cursor-pointer" onchange="saveAll()">
-              <input type="text" id="top3-text-0" placeholder="Priority #1..." class="bg-transparent w-full text-sm focus:outline-none" oninput="saveAll()">
-            </div>
-            <div class="flex items-center gap-3 bg-white/60 px-3.5 py-2.5 rounded-xl border border-white">
-              <input type="checkbox" id="top3-check-1" class="w-4 h-4 rounded accent-pink-400 cursor-pointer" onchange="saveAll()">
-              <input type="text" id="top3-text-1" placeholder="Priority #2..." class="bg-transparent w-full text-sm focus:outline-none" oninput="saveAll()">
-            </div>
-            <div class="flex items-center gap-3 bg-white/60 px-3.5 py-2.5 rounded-xl border border-white">
-              <input type="checkbox" id="top3-check-2" class="w-4 h-4 rounded accent-pink-400 cursor-pointer" onchange="saveAll()">
-              <input type="text" id="top3-text-2" placeholder="Priority #3..." class="bg-transparent w-full text-sm focus:outline-none" oninput="saveAll()">
-            </div>
-          </div>
-        </div>
-
-        <!-- Master To-Do List -->
-        <div class="glass-card p-6 space-y-4 flex flex-col h-[370px]">
-          <div class="flex items-center justify-between">
-            <h2 class="serif-font italic text-2xl font-semibold">To-Do List</h2>
-            <button onclick="clearCompletedTasks()" class="text-xs hover:underline" style="color: var(--text-muted);">Clear done</button>
-          </div>
-          
-          <form onsubmit="addTask(event)" class="flex gap-2">
-            <input type="text" id="new-task-input" placeholder="Add a new task..." class="flex-1 bg-white/70 px-4 py-2 rounded-full text-sm focus:outline-none border border-white">
-            <button type="submit" class="accent-btn px-4 py-2 rounded-full text-sm font-medium">+</button>
-          </form>
-
-          <ul id="task-list" class="space-y-2 overflow-y-auto flex-1 pr-1"></ul>
-        </div>
-
-      </div>
-
-      <!-- RIGHT COLUMN (4 cols): Daily Rituals & Brain Dump -->
-      <div class="lg:col-span-4 space-y-6">
-        
-        <!-- Daily Self-Care & Habit Rituals -->
-        <div class="glass-card p-6 space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="serif-font italic text-2xl font-semibold">Daily Rituals</h2>
-            <button onclick="resetHabits()" class="text-xs hover:underline" style="color: var(--text-muted);">New Day</button>
-          </div>
-          
-          <div id="habit-list" class="space-y-2 max-h-[190px] overflow-y-auto pr-1"></div>
-
-          <form onsubmit="addHabit(event)" class="flex gap-2 pt-1">
-            <input type="text" id="new-habit-input" placeholder="Add custom ritual (e.g. Matcha, Pilates)..." class="flex-1 bg-white/60 px-3.5 py-1.5 rounded-full text-xs focus:outline-none border border-white">
-            <button type="submit" class="bg-white/80 hover:bg-white px-3 py-1.5 rounded-full text-xs font-medium border border-white">Add</button>
-          </form>
-        </div>
-
-        <!-- Brain Dump & Quick Notes -->
-        <div class="glass-card p-6 space-y-3 flex flex-col h-[310px]">
-          <div class="flex items-center justify-between">
-            <h2 class="serif-font italic text-2xl font-semibold">Brain Dump & Notes</h2>
-            <span id="save-indicator" class="text-xs opacity-70" style="color: var(--text-muted);">Saved ✓</span>
-          </div>
-          <textarea id="notes-area" placeholder="Jot down thoughts, links, shopping wishlists, or journal entries..."
-            class="w-full flex-1 bg-white/50 rounded-2xl p-4 text-sm leading-relaxed focus:outline-none resize-none border border-white/70"></textarea>
-        </div>
-
-      </div>
+    <div class="banner-center">
+      <div id="greeting" class="serif-italic banner-greeting">Good morning, Sarah ✨</div>
+      <div id="date-display" class="banner-date"></div>
     </div>
-  </div>
+
+    <div class="banner-controls">
+      <div style="display:flex; align-items:center; gap:7px; background:var(--soft-pill); padding:6px 12px; border-radius:999px; border:1px solid #fff;">
+        <span style="font-size:0.75rem; color:var(--text-muted); font-weight:500;">Vibe</span>
+        <button class="theme-dot" style="background:#f3bac9;" onclick="setTheme('theme-pink')" title="Soft Pink"></button>
+        <button class="theme-dot" style="background:#dcc8b6;" onclick="setTheme('theme-vanilla')" title="Vanilla Cream"></button>
+        <button class="theme-dot" style="background:#b8d3b7;" onclick="setTheme('theme-matcha')" title="Matcha"></button>
+      </div>
+      <button onclick="exportData()" class="accent-btn" style="padding:7px 15px; font-size:0.78rem;">Backup ↓</button>
+    </div>
+  </header>
+  <!-- HORIZONTAL 3-COLUMN WORKSPACE -->
+  <main class="workspace-grid">
+
+    <!-- COLUMN 1: FLOCUS TIMER SCREEN + SPOTIFY -->
+    <div class="col-stack">
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Focus Studio</h2>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Flocus Mode</span>
+        </div>
+
+        <!-- ACTUAL FLOCUS TIMER SCREEN -->
+        <div id="flocus-screen" class="flocus-screen">
+          <div class="screen-top-bar">
+            <div class="mode-pills">
+              <button class="mode-btn active" id="mode-25" onclick="setTimerMode(25, 'Deep Focus', this)">Focus</button>
+              <button class="mode-btn" id="mode-5" onclick="setTimerMode(5, 'Soft Reset', this)">Short</button>
+              <button class="mode-btn" id="mode-15" onclick="setTimerMode(15, 'Recharge', this)">Long</button>
+            </div>
+            <button class="expand-btn" id="fullscreen-btn" onclick="toggleFocusScreen()">⤢ Full Screen</button>
+          </div>
+
+          <div id="timer-display" class="timer-digits">25:00</div>
+          <div id="timer-label" class="timer-status">Deep Focus</div>
+
+          <div class="timer-actions">
+            <button id="start-btn" class="btn-white" onclick="toggleTimer()">Start Session</button>
+            <button class="btn-glass" onclick="resetTimer()">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SPOTIFY STUDY PLAYER -->
+      <section class="card" style="padding:18px;">
+        <div class="card-header" style="margin-bottom:10px;">
+          <h2 class="card-title" style="font-size:1.35rem;">Ambient Soundscape</h2>
+          <span style="font-size:0.72rem; color:var(--text-muted);">Lo-Fi & Chill</span>
+        </div>
+        <iframe style="border-radius:16px;" src="https://spotify.com" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </section>
+    </div>
+
+    <!-- COLUMN 2: TOP 3 PRIORITIES + MASTER TO-DO LIST -->
+    <div class="col-stack">
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Today's Top 3</h2>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Non-Negotiables</span>
+        </div>
+        <div>
+          <div class="item-row">
+            <input type="checkbox" id="top3-check-0" onchange="saveAll()">
+            <input type="text" id="top3-text-0" placeholder="Main priority #1..." oninput="saveAll()" style="border:none; background:transparent; flex:1; margin-left:10px; font-size:0.88rem; outline:none; color:var(--text-main);">
+          </div>
+          <div class="item-row">
+            <input type="checkbox" id="top3-check-1" onchange="saveAll()">
+            <input type="text" id="top3-text-1" placeholder="Main priority #2..." oninput="saveAll()" style="border:none; background:transparent; flex:1; margin-left:10px; font-size:0.88rem; outline:none; color:var(--text-main);">
+          </div>
+          <div class="item-row" style="margin-bottom:0;">
+            <input type="checkbox" id="top3-check-2" onchange="saveAll()">
+            <input type="text" id="top3-text-2" placeholder="Main priority #3..." oninput="saveAll()" style="border:none; background:transparent; flex:1; margin-left:10px; font-size:0.88rem; outline:none; color:var(--text-main);">
+          </div>
+        </div>
+      </section>
+
+      <section class="card" style="flex:1;">
+        <div class="card-header">
+          <h2 class="card-title">Action List</h2>
+          <button class="mini-link-btn" onclick="clearCompletedTasks()">Clear done</button>
+        </div>
+
+        <form class="pill-input-row" onsubmit="addTask(event)">
+          <input type="text" id="new-task-input" class="soft-input" placeholder="Add a task...">
+          <button type="submit" class="accent-btn">+</button>
+        </form>
+
+        <div id="task-list" class="scroll-box"></div>
+      </section>
+    </div>
+
+    <!-- COLUMN 3: DAILY MUSE QUOTE + RITUALS + BRAIN DUMP -->
+    <div class="col-stack">
+      <section class="card">
+        <div class="card-header" style="margin-bottom:10px;">
+          <h2 class="card-title">Daily Muse</h2>
+          <button class="mini-link-btn" onclick="nextQuote()">New quote ↻</button>
+        </div>
+        <div class="quote-banner">
+          <p id="quote-display" class="quote-text">"Romanticize your life, protect your peace, and watch everything align."</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Daily Rituals</h2>
+          <button class="mini-link-btn" onclick="resetHabits()">Reset day</button>
+        </div>
+
+        <div id="habit-list" class="scroll-box" style="max-height:150px; margin-bottom:10px;"></div>
+
+        <form class="pill-input-row" style="margin-bottom:0;" onsubmit="addHabit(event)">
+          <input type="text" id="new-habit-input" class="soft-input" placeholder="Add ritual (e.g. Matcha, Pilates)...">
+          <button type="submit" class="accent-btn">Add</button>
+        </form>
+      </section>
+
+      <section class="card" style="flex:1;">
+        <div class="card-header" style="margin-bottom:10px;">
+          <h2 class="card-title">Brain Dump</h2>
+          <span id="save-indicator" style="font-size:0.75rem; color:var(--text-muted);">Saved ✓</span>
+        </div>
+        <textarea id="notes-area" class="notes-box" placeholder="Write thoughts, aesthetic ideas, wishlists, or reminders..."></textarea>
+      </section>
+    </div>
+
+  </main>
   <script>
-    const STORAGE_KEY = 'sarah_b_dashboard_v1';
+    const STORAGE_KEY = 'sarah_b_luxury_os_v2';
+
+    const AESTHETIC_QUOTES = [
+      "“Romanticize your life, protect your peace, and watch everything align.”",
+      "“She believed she could, so she made a checklist, lit a candle, and got it done.”",
+      "“Soft heart, sharp mind, disciplined habits.”",
+      "“Everything meant for you will never require you to beg for it.”",
+      "“Small daily rituals create the life you dream about.”",
+      "“Be obsessed with your own growth, peace, and energy.”",
+      "“Grace in her heart, fire in her soul, clarity in her plans.”"
+    ];
 
     let appData = {
       theme: 'theme-pink',
-      affirmation: 'I attract effortless success, calm energy, and alignment.',
+      quoteIndex: 0,
       top3: [
         { text: '', done: false },
         { text: '', done: false },
         { text: '', done: false }
       ],
       tasks: [
-        { id: 1, text: 'Plan out my week ✨', done: false },
-        { id: 2, text: 'Drink 2L of water', done: false }
+        { id: 1, text: 'Organize my week with a matcha ✨', done: false },
+        { id: 2, text: 'Finish priority study/work block', done: false }
       ],
       habits: [
         { id: 1, text: 'Morning skincare & SPF', done: false },
         { id: 2, text: '30 mins movement / Pilates', done: false },
-        { id: 3, text: 'Read 10 pages', done: false },
-        { id: 4, text: 'No phone 30 mins before bed', done: false }
+        { id: 3, text: 'Hydrate (2L water)', done: false }
       ],
       notes: ''
     };
@@ -254,17 +606,12 @@
     function loadData() {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        try {
-          appData = { ...appData, ...JSON.parse(saved) };
-        } catch (e) {
-          console.error('Error loading saved data', e);
-        }
+        try { appData = { ...appData, ...JSON.parse(saved) }; } catch (e) {}
       }
       applyDataToUI();
     }
 
     function saveAll() {
-      appData.affirmation = document.getElementById('affirmation-box').value;
       appData.notes = document.getElementById('notes-area').value;
       for (let i = 0; i < 3; i++) {
         appData.top3[i] = {
@@ -272,134 +619,138 @@
           done: document.getElementById(`top3-check-${i}`).checked
         };
       }
-
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-      
-      const indicator = document.getElementById('save-indicator');
-      indicator.textContent = 'Saving...';
-      setTimeout(() => { indicator.textContent = 'Saved ✓'; }, 400);
+      const ind = document.getElementById('save-indicator');
+      ind.textContent = 'Saving...';
+      setTimeout(() => { ind.textContent = 'Saved ✓'; }, 350);
     }
 
     function applyDataToUI() {
-      document.body.className = `p-4 md:p-8 selection:bg-pink-200 ${appData.theme}`;
-      document.getElementById('affirmation-box').value = appData.affirmation || '';
+      document.body.className = appData.theme || 'theme-pink';
+      document.getElementById('quote-display').textContent = AESTHETIC_QUOTES[appData.quoteIndex % AESTHETIC_QUOTES.length];
       document.getElementById('notes-area').value = appData.notes || '';
 
       for (let i = 0; i < 3; i++) {
         const item = appData.top3[i] || { text: '', done: false };
-        const textEl = document.getElementById(`top3-text-${i}`);
-        const checkEl = document.getElementById(`top3-check-${i}`);
-        textEl.value = item.text;
-        checkEl.checked = item.done;
-        textEl.style.textDecoration = item.done ? 'line-through' : 'none';
-        textEl.style.opacity = item.done ? '0.5' : '1';
+        const txt = document.getElementById(`top3-text-${i}`);
+        const chk = document.getElementById(`top3-check-${i}`);
+        txt.value = item.text;
+        chk.checked = item.done;
+        txt.style.textDecoration = item.done ? 'line-through' : 'none';
+        txt.style.opacity = item.done ? '0.5' : '1';
       }
-
       renderTasks();
       renderHabits();
     }
 
-    function setTheme(themeName) {
-      appData.theme = themeName;
-      document.body.className = `p-4 md:p-8 selection:bg-pink-200 ${themeName}`;
+    function setTheme(theme) {
+      appData.theme = theme;
+      document.body.className = theme;
+      saveAll();
+    }
+
+    function nextQuote() {
+      appData.quoteIndex = (appData.quoteIndex + 1) % AESTHETIC_QUOTES.length;
+      document.getElementById('quote-display').textContent = AESTHETIC_QUOTES[appData.quoteIndex];
       saveAll();
     }
 
     function updateClock() {
       const now = new Date();
-      const hour = now.getHours();
+      const hr = now.getHours();
       let greet = 'Good evening, Sarah ✨';
-      if (hour < 12) greet = 'Good morning, Sarah ☀️';
-      else if (hour < 18) greet = 'Good afternoon, Sarah 🌸';
-      
+      if (hr < 12) greet = 'Good morning, Sarah ☀️';
+      else if (hr < 18) greet = 'Good afternoon, Sarah 🌸';
       document.getElementById('greeting').textContent = greet;
       document.getElementById('date-display').textContent = now.toLocaleDateString('en-US', {
         weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
       });
     }
 
+    /* Tasks */
     function renderTasks() {
-      const list = document.getElementById('task-list');
-      list.innerHTML = '';
-      appData.tasks.forEach(task => {
-        const li = document.createElement('li');
-        li.className = 'flex items-center justify-between bg-white/60 px-3.5 py-2.5 rounded-xl border border-white group';
-        li.innerHTML = `
-          <label class="flex items-center gap-3 cursor-pointer flex-1">
-            <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleTask(${task.id})" class="w-4 h-4 rounded accent-pink-400">
-            <span class="text-sm ${task.done ? 'line-through opacity-50' : ''}">${escapeHTML(task.text)}</span>
+      const box = document.getElementById('task-list');
+      box.innerHTML = '';
+      appData.tasks.forEach(t => {
+        const div = document.createElement('div');
+        div.className = 'item-row';
+        div.innerHTML = `
+          <label class="item-label">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})">
+            <span class="${t.done ? 'done-text' : ''}">${escapeHTML(t.text)}</span>
           </label>
-          <button onclick="deleteTask(${task.id})" class="text-xs opacity-0 group-hover:opacity-60 hover:!opacity-100 px-2">✕</button>
+          <button class="del-btn" onclick="deleteTask(${t.id})">✕</button>
         `;
-        list.appendChild(li);
+        box.appendChild(div);
       });
     }
 
     function addTask(e) {
       e.preventDefault();
-      const input = document.getElementById('new-task-input');
-      if (!input.value.trim()) return;
-      appData.tasks.unshift({ id: Date.now(), text: input.value.trim(), done: false });
-      input.value = '';
+      const inp = document.getElementById('new-task-input');
+      if (!inp.value.trim()) return;
+      appData.tasks.unshift({ id: Date.now(), text: inp.value.trim(), done: false });
+      inp.value = '';
       saveAll();
       renderTasks();
     }
 
     function toggleTask(id) {
-      const task = appData.tasks.find(t => t.id === id);
-      if (task) task.done = !task.done;
+      const t = appData.tasks.find(x => x.id === id);
+      if (t) t.done = !t.done;
       saveAll();
       renderTasks();
     }
 
     function deleteTask(id) {
-      appData.tasks = appData.tasks.filter(t => t.id !== id);
+      appData.tasks = appData.tasks.filter(x => x.id !== id);
       saveAll();
       renderTasks();
     }
 
     function clearCompletedTasks() {
-      appData.tasks = appData.tasks.filter(t => !t.done);
+      appData.tasks = appData.tasks.filter(x => !x.done);
       saveAll();
       renderTasks();
     }
 
+    /* Habits */
     function renderHabits() {
-      const list = document.getElementById('habit-list');
-      list.innerHTML = '';
-      appData.habits.forEach(habit => {
+      const box = document.getElementById('habit-list');
+      box.innerHTML = '';
+      appData.habits.forEach(h => {
         const div = document.createElement('div');
-        div.className = `flex items-center justify-between px-3.5 py-2 rounded-xl border border-white transition cursor-pointer ${habit.done ? 'bg-white/90' : 'bg-white/50'}`;
+        div.className = 'item-row';
         div.innerHTML = `
-          <label class="flex items-center gap-3 cursor-pointer flex-1">
-            <input type="checkbox" ${habit.done ? 'checked' : ''} onchange="toggleHabit(${habit.id})" class="w-4 h-4 rounded accent-pink-400">
-            <span class="text-sm ${habit.done ? 'line-through opacity-60' : ''}">${escapeHTML(habit.text)}</span>
+          <label class="item-label">
+            <input type="checkbox" ${h.done ? 'checked' : ''} onchange="toggleHabit(${h.id})">
+            <span class="${h.done ? 'done-text' : ''}">${escapeHTML(h.text)}</span>
           </label>
-          <button onclick="deleteHabit(${habit.id})" class="text-xs opacity-40 hover:opacity-100 px-1">✕</button>
+          <button class="del-btn" onclick="deleteHabit(${h.id})">✕</button>
         `;
-        list.appendChild(div);
+        box.appendChild(div);
       });
     }
 
     function addHabit(e) {
       e.preventDefault();
-      const input = document.getElementById('new-habit-input');
-      if (!input.value.trim()) return;
-      appData.habits.push({ id: Date.now(), text: input.value.trim(), done: false });
-      input.value = '';
+      const inp = document.getElementById('new-habit-input');
+      if (!inp.value.trim()) return;
+      appData.habits.push({ id: Date.now(), text: inp.value.trim(), done: false });
+      inp.value = '';
       saveAll();
       renderHabits();
     }
 
     function toggleHabit(id) {
-      const habit = appData.habits.find(h => h.id === id);
-      if (habit) habit.done = !habit.done;
+      const h = appData.habits.find(x => x.id === id);
+      if (h) h.done = !h.done;
       saveAll();
       renderHabits();
     }
 
     function deleteHabit(id) {
-      appData.habits = appData.habits.filter(h => h.id !== id);
+      appData.habits = appData.habits.filter(x => x.id !== id);
       saveAll();
       renderHabits();
     }
@@ -410,23 +761,26 @@
       renderHabits();
     }
 
+    /* Flocus Timer & Full-Screen Screen Mode */
     let timerSeconds = 25 * 60;
     let initialSeconds = 25 * 60;
     let timerInterval = null;
 
     function updateTimerDisplay() {
-      const mins = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
-      const secs = (timerSeconds % 60).toString().padStart(2, '0');
-      document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+      const m = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+      const s = (timerSeconds % 60).toString().padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
     }
 
-    function setTimerMode(mins, label) {
+    function setTimerMode(mins, label, btnEl) {
       clearInterval(timerInterval);
       timerInterval = null;
       initialSeconds = mins * 60;
       timerSeconds = initialSeconds;
       document.getElementById('timer-label').textContent = label;
-      document.getElementById('start-btn').textContent = 'Start Focus';
+      document.getElementById('start-btn').textContent = 'Start Session';
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
       updateTimerDisplay();
     }
 
@@ -445,8 +799,8 @@
           } else {
             clearInterval(timerInterval);
             timerInterval = null;
-            btn.textContent = 'Start Focus';
-            alert('Session complete, Sarah! Time for a little stretch or sip of water ✨');
+            btn.textContent = 'Start Session';
+            alert('Session complete, Sarah! ✨');
           }
         }, 1000);
       }
@@ -456,27 +810,31 @@
       clearInterval(timerInterval);
       timerInterval = null;
       timerSeconds = initialSeconds;
-      document.getElementById('start-btn').textContent = 'Start Focus';
+      document.getElementById('start-btn').textContent = 'Start Session';
       updateTimerDisplay();
+    }
+
+    function toggleFocusScreen() {
+      const screen = document.getElementById('flocus-screen');
+      const btn = document.getElementById('fullscreen-btn');
+      screen.classList.toggle('fullscreen-active');
+      btn.textContent = screen.classList.contains('fullscreen-active') ? '✕ Exit Screen' : '⤢ Full Screen';
     }
 
     function exportData() {
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
-      const downloadAnchor = document.createElement('a');
-      downloadAnchor.setAttribute("href", dataStr);
-      downloadAnchor.setAttribute("download", `sarah-b-dashboard-backup-${new Date().toISOString().slice(0,10)}.json`);
-      document.body.appendChild(downloadAnchor);
-      downloadAnchor.click();
-      downloadAnchor.remove();
+      const a = document.createElement('a');
+      a.href = dataStr;
+      a.download = `sarah-b-workspace-${new Date().toISOString().slice(0,10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
     }
 
     function escapeHTML(str) {
-      return str.replace(/[&<>'"]/g, tag => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
-      }[tag]));
+      return str.replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag]));
     }
 
-    document.getElementById('affirmation-box').addEventListener('input', saveAll);
     document.getElementById('notes-area').addEventListener('input', saveAll);
     for (let i = 0; i < 3; i++) {
       document.getElementById(`top3-check-${i}`).addEventListener('change', applyDataToUI);
