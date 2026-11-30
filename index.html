@@ -3,424 +3,435 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sarah B. 🎀 Aesthetic Productivity Space</title>
+  <title>Sarah B | Aesthetic Life OS</title>
+  
+  <!-- Aesthetic Google Fonts -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=La+Belle+Aurore&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
   <script src="https://tailwindcss.com"></script>
-  <link href="https://googleapis.com" rel="stylesheet">
+
   <style>
     :root {
-      --pink-bg: #FFF9FB;
-      --pink-soft: #FFF0F6;
-      --pink-blush: #FFE3EE;
-      --pink-border: #F9D5E5;
-      --pink-accent: #F06292;
-      --pink-deep: #C2185B;
-      --text-main: #4A353E;
-      --text-muted: #9E7B89;
+      --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #f7ecee 50%, #f3e7e9 100%);
+      --card-bg: rgba(255, 255, 255, 0.72);
+      --accent: #d48c9e;
+      --accent-dark: #b86b7f;
+      --text-main: #3d3436;
+      --text-muted: #8a797d;
+    }
+
+    body.theme-vanilla {
+      --bg-gradient: linear-gradient(135deg, #fcfaf7 0%, #f5efe6 50%, #ebe3d5 100%);
+      --card-bg: rgba(255, 253, 250, 0.78);
+      --accent: #b0987e;
+      --accent-dark: #8c755c;
+      --text-main: #3b352f;
+      --text-muted: #877d72;
+    }
+
+    body.theme-matcha {
+      --bg-gradient: linear-gradient(135deg, #f7faf7 0%, #ebf3eb 50%, #dde8dd 100%);
+      --card-bg: rgba(255, 255, 255, 0.75);
+      --accent: #7fa07d;
+      --accent-dark: #5e7e5c;
+      --text-main: #2e382e;
+      --text-muted: #6f7d6f;
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--pink-bg);
-      background-image: 
-        radial-gradient(at 0% 0%, #FFE8F1 0px, transparent 50%),
-        radial-gradient(at 100% 0%, #FFF2F7 0px, transparent 50%),
-        radial-gradient(at 100% 100%, #FFE4EF 0px, transparent 50%);
+      background: var(--bg-gradient);
       color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
       min-height: 100vh;
+      transition: background 0.5s ease;
     }
 
-    .font-cursive {
-      font-family: 'Great Vibes', cursive;
-    }
+    .signature-font { font-family: 'La Belle Aurore', cursive; }
+    .serif-font { font-family: 'Cormorant Garamond', serif; }
 
-    .font-serif-soft {
-      font-family: 'Playfair Display', serif;
-    }
-
-    .luxe-card {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(12px);
-      border: 1.5px solid #FCE4EC;
-      box-shadow: 0 10px 30px -5px rgba(244, 143, 177, 0.12);
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+      border-radius: 24px;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .luxe-card:hover {
-      box-shadow: 0 14px 35px -5px rgba(240, 98, 146, 0.16);
+    .glass-card:hover { box-shadow: 0 14px 35px rgba(0, 0, 0, 0.05); }
+
+    .accent-btn {
+      background-color: var(--accent);
+      color: white;
+      transition: all 0.2s ease;
     }
 
-    .soft-pill {
-      background: linear-gradient(135deg, #FF80AB 0%, #F06292 100%);
-      box-shadow: 0 4px 14px rgba(240, 98, 146, 0.3);
+    .accent-btn:hover {
+      background-color: var(--accent-dark);
+      transform: translateY(-1px);
     }
 
-    .soft-pill:hover {
-      background: linear-gradient(135deg, #F06292 0%, #EC407A 100%);
-    }
-
-    ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-track { background: #FFF5F8; }
-    ::-webkit-scrollbar-thumb { background: #F8BBD0; border-radius: 999px; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 10px; }
   </style>
 </head>
-<body class="p-4 md:p-8 antialiased selection:bg-[#FCE4EC] selection:text-[#C2185B]">
+<body class="p-4 md:p-8 selection:bg-pink-200">
 
-  <div class="max-w-[1400px] mx-auto space-y-6">
-    <!-- HEADER BAR -->
-    <header class="luxe-card rounded-[28px] px-7 py-5 flex flex-col lg:flex-row items-center justify-between gap-6">
-      
-      <!-- Left: Cursive Sarah B. Branding -->
-      <div class="flex items-center gap-4 self-start lg:self-center">
-        <div class="w-12 h-12 rounded-2xl bg-[#FFF0F6] border border-[#F8BBD0] flex items-center justify-center text-2xl shadow-sm">
-          🎀
-        </div>
+  <div class="max-w-7xl mx-auto space-y-6">
+    
+    <!-- HEADER -->
+    <header class="glass-card px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <h1 class="signature-font text-4xl md:text-5xl pt-2 select-none" style="color: var(--accent-dark);">
+          Sarah B
+        </h1>
+        <div class="h-8 w-[1px] bg-black/10 hidden md:block"></div>
         <div>
-          <div class="flex items-baseline gap-3">
-            <h1 class="font-cursive text-5xl text-[#D81B60] tracking-wide leading-none pt-1">Sarah B.</h1>
-            <span class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E57399] bg-[#FFF0F6] px-2.5 py-0.5 rounded-full border border-[#FCE4EC]">Personal OS</span>
-          </div>
-          <p id="live-clock" class="text-xs text-[#9E7B89] mt-1 font-medium">Loading date & time...</p>
+          <p id="greeting" class="serif-font italic text-2xl font-medium">Good morning, Sarah ✨</p>
+          <p id="date-display" class="text-xs uppercase tracking-widest" style="color: var(--text-muted);"></p>
         </div>
       </div>
 
-      <!-- Center: Flocus-Inspired Focus Timer -->
-      <div class="bg-gradient-to-r from-[#FFF5F8] to-[#FFFFFF] border border-[#F8BBD0] rounded-2xl px-6 py-3.5 flex flex-wrap items-center justify-center gap-5 shadow-inner">
-        <div>
-          <div class="flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-[#F06292] animate-pulse"></span>
-            <span class="text-[10px] uppercase tracking-widest font-bold text-[#C2185B]">Deep Focus Session</span>
-          </div>
-          <div id="timer-display" class="text-3xl font-bold text-[#4A353E] tracking-tight font-mono mt-0.5">25:00</div>
+      <!-- Theme Switcher & Backup Controls -->
+      <div class="flex items-center gap-3 flex-wrap justify-center">
+        <div class="flex items-center gap-1.5 bg-white/60 px-3 py-1.5 rounded-full border border-white">
+          <span class="text-xs font-medium mr-1" style="color: var(--text-muted);">Vibe:</span>
+          <button onclick="setTheme('theme-pink')" class="w-4 h-4 rounded-full bg-[#e8b4c2] border border-white shadow-sm hover:scale-110 transition" title="Coquette Pink"></button>
+          <button onclick="setTheme('theme-vanilla')" class="w-4 h-4 rounded-full bg-[#d6c5b3] border border-white shadow-sm hover:scale-110 transition" title="Vanilla Cream"></button>
+          <button onclick="setTheme('theme-matcha')" class="w-4 h-4 rounded-full bg-[#a6c4a4] border border-white shadow-sm hover:scale-110 transition" title="Matcha Latte"></button>
         </div>
-
-        <div class="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-[#FCE4EC]">
-          <button onclick="setTimerMinutes(15)" class="text-xs font-medium text-[#9E7B89] hover:text-[#D81B60] hover:bg-[#FFF0F6] px-2.5 py-1 rounded-lg transition">15m</button>
-          <button onclick="setTimerMinutes(25)" class="text-xs font-medium text-[#9E7B89] hover:text-[#D81B60] hover:bg-[#FFF0F6] px-2.5 py-1 rounded-lg transition">25m</button>
-          <button onclick="setTimerMinutes(50)" class="text-xs font-medium text-[#9E7B89] hover:text-[#D81B60] hover:bg-[#FFF0F6] px-2.5 py-1 rounded-lg transition">50m</button>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <button id="timer-btn" onclick="toggleTimer()" class="soft-pill text-white text-xs font-semibold px-5 py-2.5 rounded-xl transition cursor-pointer">
-            Start Focus
-          </button>
-          <button onclick="resetTimer()" class="text-xs font-medium text-[#9E7B89] hover:text-[#D81B60] px-2 py-1.5 transition">
-            Reset
-          </button>
-        </div>
-      </div>
-
-      <!-- Right: Backup & Restore Memory -->
-      <div class="flex items-center gap-2 self-end lg:self-center">
-        <button onclick="exportData()" class="text-xs font-medium bg-white hover:bg-[#FFF0F6] text-[#8E6C7A] border border-[#F8BBD0] px-3.5 py-2 rounded-xl transition shadow-xs">
-          🌸 Save Backup
+        <button onclick="exportData()" class="text-xs bg-white/70 hover:bg-white px-3.5 py-2 rounded-full border border-white transition font-medium">
+          Save Backup ↓
         </button>
-        <label class="text-xs font-medium bg-white hover:bg-[#FFF0F6] text-[#8E6C7A] border border-[#F8BBD0] px-3.5 py-2 rounded-xl cursor-pointer transition shadow-xs">
-          ✨ Restore
-          <input type="file" id="import-file" class="hidden" accept=".json" onchange="importData(event)" />
-        </label>
       </div>
     </header>
-    <!-- PROGRESS & ANALYTICS OVERVIEW -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="luxe-card rounded-3xl p-5 relative overflow-hidden">
-        <div class="flex justify-between items-start">
-          <div>
-            <p class="text-[11px] font-bold uppercase tracking-wider text-[#E57399]">Today's Focus</p>
-            <p id="stat-today" class="text-3xl font-bold text-[#4A353E] mt-1">0.0 <span class="text-sm font-medium text-[#9E7B89]">hrs</span></p>
-          </div>
-          <span class="text-xl bg-[#FFF0F6] p-2 rounded-xl">🌷</span>
-        </div>
-        <p class="text-[11px] text-[#9E7B89] mt-2">Tracked live via Flocus timer</p>
-      </div>
 
-      <div class="luxe-card rounded-3xl p-5 relative overflow-hidden">
-        <div class="flex justify-between items-start">
-          <div>
-            <p class="text-[11px] font-bold uppercase tracking-wider text-[#E57399]">This Week (7 Days)</p>
-            <p id="stat-week" class="text-3xl font-bold text-[#4A353E] mt-1">0.0 <span class="text-sm font-medium text-[#9E7B89]">hrs</span></p>
-          </div>
-          <span class="text-xl bg-[#FFF0F6] p-2 rounded-xl">🦢</span>
-        </div>
-        <p class="text-[11px] text-[#9E7B89] mt-2">Rolling 7-day productivity</p>
-      </div>
-
-      <div class="luxe-card rounded-3xl p-5 relative overflow-hidden">
-        <div class="flex justify-between items-start">
-          <div>
-            <p class="text-[11px] font-bold uppercase tracking-wider text-[#E57399]">This Month</p>
-            <p id="stat-month" class="text-3xl font-bold text-[#4A353E] mt-1">0.0 <span class="text-sm font-medium text-[#9E7B89]">hrs</span></p>
-          </div>
-          <span class="text-xl bg-[#FFF0F6] p-2 rounded-xl">🍓</span>
-        </div>
-        <p class="text-[11px] text-[#9E7B89] mt-2">Total hours logged this month</p>
-      </div>
-
-      <div class="luxe-card rounded-3xl p-5 relative overflow-hidden">
-        <div class="flex justify-between items-start">
-          <div>
-            <p class="text-[11px] font-bold uppercase tracking-wider text-[#E57399]">Weekly Checklist</p>
-            <p id="stat-tasks" class="text-3xl font-bold text-[#4A353E] mt-1">0 / 0</p>
-          </div>
-          <span class="text-xl bg-[#FFF0F6] p-2 rounded-xl">💌</span>
-        </div>
-        <div class="w-full bg-[#FFE8F1] h-2 rounded-full mt-3 overflow-hidden">
-          <div id="task-progress-bar" class="bg-gradient-to-r from-[#FF80AB] to-[#D81B60] h-full rounded-full transition-all duration-500" style="width: 0%"></div>
-        </div>
-      </div>
-    </section>
-    <!-- NOTION-STYLE WEEKLY PLANNER -->
-    <section class="luxe-card rounded-[28px] p-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
-        <div>
-          <h2 class="font-serif-soft text-2xl font-semibold text-[#C2185B]">Weekly Agenda & To-Dos</h2>
-          <p class="text-xs text-[#9E7B89]">Plan every day of your week. All tasks auto-save every time you return.</p>
-        </div>
-        <div class="flex items-center gap-3">
-          <button onclick="clearCompletedTasks()" class="text-xs font-medium text-[#D81B60] bg-[#FFF0F6] hover:bg-[#FFE3EE] px-3 py-1.5 rounded-xl transition">
-            Clear Completed
-          </button>
-        </div>
-      </div>
-
-      <div id="week-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-3.5">
-        <!-- 7 Day Cards rendered dynamically -->
-      </div>
-    </section>
-
-    <!-- BOTTOM WORKSPACE: SCRATCHPAD, DAILY RITUALS & 7-DAY CHART -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <!-- MAIN BENTO GRID -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
       
-      <!-- Notion Brain Dump (5 cols) -->
-      <div class="luxe-card rounded-[28px] p-6 lg:col-span-5 flex flex-col">
-        <div class="flex items-center justify-between mb-3">
-          <h2 class="font-serif-soft text-xl font-semibold text-[#C2185B]">✨ Brain Dump & Priorities</h2>
-          <span class="text-[11px] text-[#E57399] font-medium">Auto-saved</span>
-        </div>
-        <textarea id="brain-dump" oninput="saveNotes()" placeholder="Write your monthly intentions, reminders, affirmations, or quick notes here..." class="w-full flex-1 min-h-[170px] p-4 rounded-2xl bg-[#FFF9FB] border border-[#FCE4EC] focus:outline-none focus:border-[#F06292] text-sm leading-relaxed text-[#4A353E] placeholder-[#C9A6B4] resize-none"></textarea>
-      </div>
+      <!-- LEFT COLUMN (4 cols): Flocus Timer & Spotify -->
+      <div class="lg:col-span-4 space-y-6">
+        
+        <!-- Flocus-Style Pomodoro Timer -->
+        <div class="glass-card p-6 text-center space-y-4">
+          <div class="flex justify-center gap-2 text-xs font-medium">
+            <button onclick="setTimerMode(25, 'Deep Work Mode')" class="px-3 py-1 rounded-full bg-white shadow-sm">Focus</button>
+            <button onclick="setTimerMode(5, 'Short Break')" class="px-3 py-1 rounded-full hover:bg-white/60">Short Break</button>
+            <button onclick="setTimerMode(15, 'Reset & Rest')" class="px-3 py-1 rounded-full hover:bg-white/60">Long Break</button>
+          </div>
 
-      <!-- Daily Self-Care & Study Habits (3 cols) -->
-      <div class="luxe-card rounded-[28px] p-6 lg:col-span-3 flex flex-col justify-between">
-        <div>
-          <h2 class="font-serif-soft text-xl font-semibold text-[#C2185B] mb-1">🩰 Daily Rituals</h2>
-          <p class="text-xs text-[#9E7B89] mb-4">Reset fresh each day</p>
-          <div id="habit-list" class="space-y-2.5">
-            <!-- Habits rendered via JS -->
+          <div class="py-2">
+            <div id="timer-display" class="serif-font text-6xl md:text-7xl font-semibold tracking-tight">25:00</div>
+            <p id="timer-label" class="text-xs uppercase tracking-widest mt-1" style="color: var(--text-muted);">Deep Work Mode</p>
+          </div>
+
+          <div class="flex justify-center gap-3">
+            <button onclick="toggleTimer()" id="start-btn" class="accent-btn px-7 py-2.5 rounded-full text-sm font-medium shadow-sm">
+              Start Focus
+            </button>
+            <button onclick="resetTimer()" class="px-5 py-2.5 rounded-full text-sm font-medium bg-white/70 hover:bg-white transition">
+              Reset
+            </button>
           </div>
         </div>
-        <form onsubmit="addHabit(event)" class="mt-4 pt-3 border-t border-[#FCE4EC] flex gap-2">
-          <input type="text" id="new-habit-input" placeholder="+ Add ritual..." class="w-full text-xs bg-[#FFF9FB] border border-[#FCE4EC] rounded-xl px-3 py-2 focus:outline-none focus:border-[#F06292]" />
-          <button type="submit" class="bg-[#FFF0F6] text-[#D81B60] font-bold text-xs px-3 rounded-xl hover:bg-[#FFE3EE]">+</button>
-        </form>
-      </div>
 
-      <!-- Manual Hour Logger & 7-Day Progress Bars (4 cols) -->
-      <div class="luxe-card rounded-[28px] p-6 lg:col-span-4 flex flex-col justify-between">
-        <div>
-          <h2 class="font-serif-soft text-xl font-semibold text-[#C2185B] mb-1">📈 Focus History</h2>
-          <p class="text-xs text-[#9E7B89] mb-4">Your productivity over the past 7 days</p>
+        <!-- Daily Affirmation & Intention -->
+        <div class="glass-card p-6 space-y-2">
+          <div class="flex items-center justify-between">
+            <h2 class="serif-font italic text-xl font-semibold">Daily Intention & Mantra</h2>
+            <span class="text-xs" style="color: var(--text-muted);">Auto-saved</span>
+          </div>
+          <textarea id="affirmation-box" rows="2" placeholder="Write your main energy or manifestation for today..."
+            class="w-full bg-white/50 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-pink-200/50 resize-none border border-white/60"></textarea>
+        </div>
+
+        <!-- Aesthetic Playlist Embed -->
+        <div class="glass-card p-4 overflow-hidden">
+          <p class="text-xs uppercase tracking-widest mb-3 px-2" style="color: var(--text-muted);">Study & Glow Soundtrack</p>
+          <iframe style="border-radius:16px" src="https://spotify.com" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+
+      </div>
+      <!-- MIDDLE COLUMN (4 cols): Notion-Style Tasks & Top 3 -->
+      <div class="lg:col-span-4 space-y-6">
+        
+        <!-- Top 3 Non-Negotiables -->
+        <div class="glass-card p-6 space-y-4">
+          <h2 class="serif-font italic text-2xl font-semibold">Today's Top 3 Priorities</h2>
+          <div class="space-y-2.5" id="top3-container">
+            <div class="flex items-center gap-3 bg-white/60 px-3.5 py-2.5 rounded-xl border border-white">
+              <input type="checkbox" id="top3-check-0" class="w-4 h-4 rounded accent-pink-400 cursor-pointer" onchange="saveAll()">
+              <input type="text" id="top3-text-0" placeholder="Priority #1..." class="bg-transparent w-full text-sm focus:outline-none" oninput="saveAll()">
+            </div>
+            <div class="flex items-center gap-3 bg-white/60 px-3.5 py-2.5 rounded-xl border border-white">
+              <input type="checkbox" id="top3-check-1" class="w-4 h-4 rounded accent-pink-400 cursor-pointer" onchange="saveAll()">
+              <input type="text" id="top3-text-1" placeholder="Priority #2..." class="bg-transparent w-full text-sm focus:outline-none" oninput="saveAll()">
+            </div>
+            <div class="flex items-center gap-3 bg-white/60 px-3.5 py-2.5 rounded-xl border border-white">
+              <input type="checkbox" id="top3-check-2" class="w-4 h-4 rounded accent-pink-400 cursor-pointer" onchange="saveAll()">
+              <input type="text" id="top3-text-2" placeholder="Priority #3..." class="bg-transparent w-full text-sm focus:outline-none" oninput="saveAll()">
+            </div>
+          </div>
+        </div>
+
+        <!-- Master To-Do List -->
+        <div class="glass-card p-6 space-y-4 flex flex-col h-[370px]">
+          <div class="flex items-center justify-between">
+            <h2 class="serif-font italic text-2xl font-semibold">To-Do List</h2>
+            <button onclick="clearCompletedTasks()" class="text-xs hover:underline" style="color: var(--text-muted);">Clear done</button>
+          </div>
           
-          <!-- Mini Bar Chart -->
-          <div id="history-bars" class="flex items-end justify-between h-24 gap-2 bg-[#FFF9FB] p-3 rounded-2xl border border-[#FCE4EC]">
-            <!-- Bars rendered via JS -->
-          </div>
+          <form onsubmit="addTask(event)" class="flex gap-2">
+            <input type="text" id="new-task-input" placeholder="Add a new task..." class="flex-1 bg-white/70 px-4 py-2 rounded-full text-sm focus:outline-none border border-white">
+            <button type="submit" class="accent-btn px-4 py-2 rounded-full text-sm font-medium">+</button>
+          </form>
+
+          <ul id="task-list" class="space-y-2 overflow-y-auto flex-1 pr-1"></ul>
         </div>
 
-        <div class="mt-5 pt-4 border-t border-[#FCE4EC]">
-          <label class="text-[11px] font-semibold text-[#9E7B89] block mb-1.5">Log off-timer study minutes for today:</label>
-          <div class="flex gap-2">
-            <input type="number" id="manual-mins" placeholder="e.g. 45" class="w-full px-3 py-2 rounded-xl bg-[#FFF9FB] border border-[#FCE4EC] text-xs focus:outline-none focus:border-[#F06292]" />
-            <button onclick="addManualMinutes()" class="soft-pill text-white text-xs font-semibold px-4 py-2 rounded-xl transition cursor-pointer">Log</button>
-          </div>
-        </div>
       </div>
 
-    </section>
+      <!-- RIGHT COLUMN (4 cols): Daily Rituals & Brain Dump -->
+      <div class="lg:col-span-4 space-y-6">
+        
+        <!-- Daily Self-Care & Habit Rituals -->
+        <div class="glass-card p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="serif-font italic text-2xl font-semibold">Daily Rituals</h2>
+            <button onclick="resetHabits()" class="text-xs hover:underline" style="color: var(--text-muted);">New Day</button>
+          </div>
+          
+          <div id="habit-list" class="space-y-2 max-h-[190px] overflow-y-auto pr-1"></div>
+
+          <form onsubmit="addHabit(event)" class="flex gap-2 pt-1">
+            <input type="text" id="new-habit-input" placeholder="Add custom ritual (e.g. Matcha, Pilates)..." class="flex-1 bg-white/60 px-3.5 py-1.5 rounded-full text-xs focus:outline-none border border-white">
+            <button type="submit" class="bg-white/80 hover:bg-white px-3 py-1.5 rounded-full text-xs font-medium border border-white">Add</button>
+          </form>
+        </div>
+
+        <!-- Brain Dump & Quick Notes -->
+        <div class="glass-card p-6 space-y-3 flex flex-col h-[310px]">
+          <div class="flex items-center justify-between">
+            <h2 class="serif-font italic text-2xl font-semibold">Brain Dump & Notes</h2>
+            <span id="save-indicator" class="text-xs opacity-70" style="color: var(--text-muted);">Saved ✓</span>
+          </div>
+          <textarea id="notes-area" placeholder="Jot down thoughts, links, shopping wishlists, or journal entries..."
+            class="w-full flex-1 bg-white/50 rounded-2xl p-4 text-sm leading-relaxed focus:outline-none resize-none border border-white/70"></textarea>
+        </div>
+
+      </div>
+    </div>
   </div>
   <script>
-    const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-    const STORAGE_KEY = 'sarahb_luxe_os_v2';
+    const STORAGE_KEY = 'sarah_b_dashboard_v1';
 
-    const defaultData = {
-      tasks: { Monday: [], Tuesday: [], Wednesday: [], Thursday: [], Friday: [], Saturday: [], Sunday: [] },
-      focusLogs: {},
-      notes: "",
+    let appData = {
+      theme: 'theme-pink',
+      affirmation: 'I attract effortless success, calm energy, and alignment.',
+      top3: [
+        { text: '', done: false },
+        { text: '', done: false },
+        { text: '', done: false }
+      ],
+      tasks: [
+        { id: 1, text: 'Plan out my week ✨', done: false },
+        { id: 2, text: 'Drink 2L of water', done: false }
+      ],
       habits: [
-        { text: "Drink 2L water 💧", doneDate: "" },
-        { text: "Deep study block 📚", doneDate: "" },
-        { text: "Skincare & unwind 🧴", doneDate: "" },
-        { text: "Move body / walk 🎀", doneDate: "" }
-      ]
+        { id: 1, text: 'Morning skincare & SPF', done: false },
+        { id: 2, text: '30 mins movement / Pilates', done: false },
+        { id: 3, text: 'Read 10 pages', done: false },
+        { id: 4, text: 'No phone 30 mins before bed', done: false }
+      ],
+      notes: ''
     };
 
-    let appData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultData;
-    if (!appData.habits) appData.habits = defaultData.habits;
-
-    function getTodayKey() {
-      const now = new Date();
-      const offset = now.getTimezoneOffset() * 60000;
-      return new Date(now - offset).toISOString().split('T');
+    function loadData() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          appData = { ...appData, ...JSON.parse(saved) };
+        } catch (e) {
+          console.error('Error loading saved data', e);
+        }
+      }
+      applyDataToUI();
     }
 
-    function saveData() {
+    function saveAll() {
+      appData.affirmation = document.getElementById('affirmation-box').value;
+      appData.notes = document.getElementById('notes-area').value;
+      for (let i = 0; i < 3; i++) {
+        appData.top3[i] = {
+          text: document.getElementById(`top3-text-${i}`).value,
+          done: document.getElementById(`top3-check-${i}`).checked
+        };
+      }
+
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-      updateStats();
+      
+      const indicator = document.getElementById('save-indicator');
+      indicator.textContent = 'Saving...';
+      setTimeout(() => { indicator.textContent = 'Saved ✓'; }, 400);
     }
 
-    // Live Aesthetic Clock
+    function applyDataToUI() {
+      document.body.className = `p-4 md:p-8 selection:bg-pink-200 ${appData.theme}`;
+      document.getElementById('affirmation-box').value = appData.affirmation || '';
+      document.getElementById('notes-area').value = appData.notes || '';
+
+      for (let i = 0; i < 3; i++) {
+        const item = appData.top3[i] || { text: '', done: false };
+        const textEl = document.getElementById(`top3-text-${i}`);
+        const checkEl = document.getElementById(`top3-check-${i}`);
+        textEl.value = item.text;
+        checkEl.checked = item.done;
+        textEl.style.textDecoration = item.done ? 'line-through' : 'none';
+        textEl.style.opacity = item.done ? '0.5' : '1';
+      }
+
+      renderTasks();
+      renderHabits();
+    }
+
+    function setTheme(themeName) {
+      appData.theme = themeName;
+      document.body.className = `p-4 md:p-8 selection:bg-pink-200 ${themeName}`;
+      saveAll();
+    }
+
     function updateClock() {
       const now = new Date();
-      const dateStr = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
-      const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-      document.getElementById('live-clock').textContent = `${dateStr}  •  ${timeStr}`;
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-
-    // Render 7-Day Weekly Planner
-    function renderWeek() {
-      const grid = document.getElementById('week-grid');
-      grid.innerHTML = '';
-      const todayName = new Date().toLocaleDateString('en-US', { weekday: 'long' });
-
-      DAYS.forEach(day => {
-        const isToday = day === todayName;
-        const card = document.createElement('div');
-        card.className = `rounded-2xl p-4 border flex flex-col justify-between min-h-[270px] transition ${
-          isToday 
-            ? 'bg-gradient-to-b from-[#FFF0F6] to-[#FFFFFF] border-[#F06292] ring-2 ring-[#FCE4EC]' 
-            : 'bg-white/90 border-[#FCE4EC] hover:border-[#F8BBD0]'
-        }`;
-
-        const tasksHtml = (appData.tasks[day] || []).map((t, idx) => `
-          <div class="flex items-start justify-between gap-1.5 group py-1.5 border-b border-[#FFF5F8]">
-            <label class="flex items-start gap-2 cursor-pointer text-xs leading-snug ${t.done ? 'line-through text-[#C9A6B4]' : 'text-[#4A353E]'}">
-              <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${day}', ${idx})" class="mt-0.5 accent-[#F06292] rounded cursor-pointer" />
-              <span>${escapeHtml(t.text)}</span>
-            </label>
-            <button onclick="deleteTask('${day}', ${idx})" class="text-[#E57399] hover:text-[#C2185B] opacity-0 group-hover:opacity-100 text-xs px-1 transition">×</button>
-          </div>
-        `).join('');
-
-        card.innerHTML = `
-          <div>
-            <div class="flex items-center justify-between mb-3 pb-2 border-b border-[#FCE4EC]">
-              <h3 class="font-semibold text-sm ${isToday ? 'text-[#C2185B]' : 'text-[#7A5263]'}">${day}</h3>
-              ${isToday ? '<span class="text-[9px] font-bold tracking-wider bg-[#F06292] text-white px-2 py-0.5 rounded-full">TODAY</span>' : ''}
-            </div>
-            <div class="space-y-0.5 max-h-48 overflow-y-auto pr-1">
-              ${tasksHtml || '<p class="text-[11px] text-[#CFAAB9] italic py-2">Nothing planned yet...</p>'}
-            </div>
-          </div>
-          <form onsubmit="addTask(event, '${day}')" class="mt-3 pt-2 border-t border-[#FCE4EC]">
-            <input type="text" id="input-${day}" placeholder="+ Add task..." class="w-full text-xs bg-transparent focus:outline-none placeholder-[#CFAAB9] text-[#4A353E]" />
-          </form>
-        `;
-        grid.appendChild(card);
+      const hour = now.getHours();
+      let greet = 'Good evening, Sarah ✨';
+      if (hour < 12) greet = 'Good morning, Sarah ☀️';
+      else if (hour < 18) greet = 'Good afternoon, Sarah 🌸';
+      
+      document.getElementById('greeting').textContent = greet;
+      document.getElementById('date-display').textContent = now.toLocaleDateString('en-US', {
+        weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
       });
-      updateStats();
     }
 
-    function addTask(e, day) {
+    function renderTasks() {
+      const list = document.getElementById('task-list');
+      list.innerHTML = '';
+      appData.tasks.forEach(task => {
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between bg-white/60 px-3.5 py-2.5 rounded-xl border border-white group';
+        li.innerHTML = `
+          <label class="flex items-center gap-3 cursor-pointer flex-1">
+            <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleTask(${task.id})" class="w-4 h-4 rounded accent-pink-400">
+            <span class="text-sm ${task.done ? 'line-through opacity-50' : ''}">${escapeHTML(task.text)}</span>
+          </label>
+          <button onclick="deleteTask(${task.id})" class="text-xs opacity-0 group-hover:opacity-60 hover:!opacity-100 px-2">✕</button>
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    function addTask(e) {
       e.preventDefault();
-      const input = document.getElementById(`input-${day}`);
-      const text = input.value.trim();
-      if (!text) return;
-      appData.tasks[day].push({ text, done: false });
+      const input = document.getElementById('new-task-input');
+      if (!input.value.trim()) return;
+      appData.tasks.unshift({ id: Date.now(), text: input.value.trim(), done: false });
       input.value = '';
-      saveData();
-      renderWeek();
+      saveAll();
+      renderTasks();
     }
 
-    function toggleTask(day, idx) {
-      appData.tasks[day][idx].done = !appData.tasks[day][idx].done;
-      saveData();
-      renderWeek();
+    function toggleTask(id) {
+      const task = appData.tasks.find(t => t.id === id);
+      if (task) task.done = !task.done;
+      saveAll();
+      renderTasks();
     }
 
-    function deleteTask(day, idx) {
-      appData.tasks[day].splice(idx, 1);
-      saveData();
-      renderWeek();
+    function deleteTask(id) {
+      appData.tasks = appData.tasks.filter(t => t.id !== id);
+      saveAll();
+      renderTasks();
     }
 
     function clearCompletedTasks() {
-      DAYS.forEach(day => {
-        appData.tasks[day] = appData.tasks[day].filter(t => !t.done);
-      });
-      saveData();
-      renderWeek();
+      appData.tasks = appData.tasks.filter(t => !t.done);
+      saveAll();
+      renderTasks();
     }
 
-    // Daily Rituals / Habits
     function renderHabits() {
-      const container = document.getElementById('habit-list');
-      const todayKey = getTodayKey();
-      container.innerHTML = appData.habits.map((h, idx) => {
-        const isDoneToday = h.doneDate === todayKey;
-        return `
-          <div class="flex items-center justify-between bg-[#FFF9FB] px-3 py-2 rounded-xl border border-[#FCE4EC] group">
-            <label class="flex items-center gap-2.5 cursor-pointer text-xs font-medium ${isDoneToday ? 'line-through text-[#C9A6B4]' : 'text-[#4A353E]'}">
-              <input type="checkbox" ${isDoneToday ? 'checked' : ''} onchange="toggleHabit(${idx})" class="accent-[#F06292] rounded cursor-pointer" />
-              <span>${escapeHtml(h.text)}</span>
-            </label>
-            <button onclick="deleteHabit(${idx})" class="text-[#E57399] opacity-0 group-hover:opacity-100 text-xs">×</button>
-          </div>
+      const list = document.getElementById('habit-list');
+      list.innerHTML = '';
+      appData.habits.forEach(habit => {
+        const div = document.createElement('div');
+        div.className = `flex items-center justify-between px-3.5 py-2 rounded-xl border border-white transition cursor-pointer ${habit.done ? 'bg-white/90' : 'bg-white/50'}`;
+        div.innerHTML = `
+          <label class="flex items-center gap-3 cursor-pointer flex-1">
+            <input type="checkbox" ${habit.done ? 'checked' : ''} onchange="toggleHabit(${habit.id})" class="w-4 h-4 rounded accent-pink-400">
+            <span class="text-sm ${habit.done ? 'line-through opacity-60' : ''}">${escapeHTML(habit.text)}</span>
+          </label>
+          <button onclick="deleteHabit(${habit.id})" class="text-xs opacity-40 hover:opacity-100 px-1">✕</button>
         `;
-      }).join('');
-    }
-
-    function toggleHabit(idx) {
-      const todayKey = getTodayKey();
-      appData.habits[idx].doneDate = (appData.habits[idx].doneDate === todayKey) ? "" : todayKey;
-      saveData();
-      renderHabits();
+        list.appendChild(div);
+      });
     }
 
     function addHabit(e) {
       e.preventDefault();
       const input = document.getElementById('new-habit-input');
       if (!input.value.trim()) return;
-      appData.habits.push({ text: input.value.trim(), doneDate: "" });
+      appData.habits.push({ id: Date.now(), text: input.value.trim(), done: false });
       input.value = '';
-      saveData();
+      saveAll();
       renderHabits();
     }
 
-    function deleteHabit(idx) {
-      appData.habits.splice(idx, 1);
-      saveData();
+    function toggleHabit(id) {
+      const habit = appData.habits.find(h => h.id === id);
+      if (habit) habit.done = !habit.done;
+      saveAll();
       renderHabits();
     }
 
-    // Brain Dump Notes
-    document.getElementById('brain-dump').value = appData.notes || '';
-    function saveNotes() {
-      appData.notes = document.getElementById('brain-dump').value;
-      saveData();
+    function deleteHabit(id) {
+      appData.habits = appData.habits.filter(h => h.id !== id);
+      saveAll();
+      renderHabits();
     }
-    // Flocus Timer Logic
+
+    function resetHabits() {
+      appData.habits.forEach(h => h.done = false);
+      saveAll();
+      renderHabits();
+    }
+
     let timerSeconds = 25 * 60;
     let initialSeconds = 25 * 60;
     let timerInterval = null;
 
     function updateTimerDisplay() {
-      const m = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
-      const s = (timerSeconds % 60).toString().padStart(2, '0');
-      document.getElementById('timer-display').textContent = `${m}:${s}`;
+      const mins = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+      const secs = (timerSeconds % 60).toString().padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${mins}:${secs}`;
     }
 
-    function setTimerMinutes(mins) {
+    function setTimerMode(mins, label) {
       clearInterval(timerInterval);
       timerInterval = null;
-      document.getElementById('timer-btn').textContent = 'Start Focus';
       initialSeconds = mins * 60;
       timerSeconds = initialSeconds;
+      document.getElementById('timer-label').textContent = label;
+      document.getElementById('start-btn').textContent = 'Start Focus';
       updateTimerDisplay();
     }
 
     function toggleTimer() {
-      const btn = document.getElementById('timer-btn');
+      const btn = document.getElementById('start-btn');
       if (timerInterval) {
         clearInterval(timerInterval);
         timerInterval = null;
@@ -431,129 +442,49 @@
           if (timerSeconds > 0) {
             timerSeconds--;
             updateTimerDisplay();
-            if ((initialSeconds - timerSeconds) % 60 === 0) {
-              logFocusMinutes(1);
-            }
           } else {
             clearInterval(timerInterval);
             timerInterval = null;
             btn.textContent = 'Start Focus';
-            alert('🎀 Amazing work Sarah B.! Your focus session has been logged.');
+            alert('Session complete, Sarah! Time for a little stretch or sip of water ✨');
           }
         }, 1000);
       }
     }
 
     function resetTimer() {
-      setTimerMinutes(initialSeconds / 60);
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = initialSeconds;
+      document.getElementById('start-btn').textContent = 'Start Focus';
+      updateTimerDisplay();
     }
 
-    function logFocusMinutes(mins) {
-      const key = getTodayKey();
-      appData.focusLogs[key] = (appData.focusLogs[key] || 0) + mins;
-      saveData();
-    }
-
-    function addManualMinutes() {
-      const input = document.getElementById('manual-mins');
-      const mins = parseInt(input.value);
-      if (mins && mins > 0) {
-        logFocusMinutes(mins);
-        input.value = '';
-      }
-    }
-
-    // Analytics & 7-Day Progress Chart
-    function updateStats() {
-      const now = new Date();
-      const todayKey = getTodayKey();
-      const currentMonthPrefix = todayKey.slice(0, 7);
-
-      let todayMins = appData.focusLogs[todayKey] || 0;
-      let weekMins = 0;
-      let monthMins = 0;
-
-      const sevenDaysAgo = new Date();
-      sevenDaysAgo.setDate(now.getDate() - 6);
-      sevenDaysAgo.setHours(0, 0, 0, 0);
-
-      Object.entries(appData.focusLogs).forEach(([dateStr, mins]) => {
-        const d = new Date(dateStr + 'T00:00:00');
-        if (d >= sevenDaysAgo) weekMins += mins;
-        if (dateStr.startsWith(currentMonthPrefix)) monthMins += mins;
-      });
-
-      document.getElementById('stat-today').innerHTML = `${(todayMins / 60).toFixed(1)} <span class="text-sm font-medium text-[#9E7B89]">hrs</span>`;
-      document.getElementById('stat-week').innerHTML = `${(weekMins / 60).toFixed(1)} <span class="text-sm font-medium text-[#9E7B89]">hrs</span>`;
-      document.getElementById('stat-month').innerHTML = `${(monthMins / 60).toFixed(1)} <span class="text-sm font-medium text-[#9E7B89]">hrs</span>`;
-
-      let totalTasks = 0, doneTasks = 0;
-      DAYS.forEach(d => {
-        (appData.tasks[d] || []).forEach(t => {
-          totalTasks++;
-          if (t.done) doneTasks++;
-        });
-      });
-      document.getElementById('stat-tasks').textContent = `${doneTasks} / ${totalTasks}`;
-      const pct = totalTasks === 0 ? 0 : Math.round((doneTasks / totalTasks) * 100);
-      document.getElementById('task-progress-bar').style.width = pct + '%';
-
-      // Render 7-Day Visual Bars
-      const barsEl = document.getElementById('history-bars');
-      barsEl.innerHTML = '';
-      for (let i = 6; i >= 0; i--) {
-        const d = new Date();
-        d.setDate(now.getDate() - i);
-        const offset = d.getTimezoneOffset() * 60000;
-        const key = new Date(d - offset).toISOString().split('T');
-        const mins = appData.focusLogs[key] || 0;
-        const heightPct = Math.min(100, Math.max(10, (mins / 240) * 100));
-        barsEl.innerHTML += `
-          <div class="flex-1 flex flex-col items-center gap-1" title="${key}: ${(mins/60).toFixed(1)} hrs">
-            <div class="w-full bg-[#FFE8F1] rounded-lg flex items-end h-14 overflow-hidden">
-              <div class="w-full bg-gradient-to-t from-[#F06292] to-[#FF80AB] rounded-lg transition-all duration-500" style="height: ${heightPct}%"></div>
-            </div>
-            <span class="text-[10px] font-semibold text-[#9E7B89]">${d.toLocaleDateString('en-US', { weekday: 'narrow' })}</span>
-          </div>
-        `;
-      }
-    }
-
-    // Export / Import Backup
     function exportData() {
-      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `sarah-b-dashboard-${getTodayKey()}.json`;
-      a.click();
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", `sarah-b-dashboard-backup-${new Date().toISOString().slice(0,10)}.json`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
     }
 
-    function importData(e) {
-      const file = e.target.files;
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(evt) {
-        try {
-          appData = JSON.parse(evt.target.result);
-          saveData();
-          document.getElementById('brain-dump').value = appData.notes || '';
-          renderWeek();
-          renderHabits();
-          alert('🎀 Backup restored!');
-        } catch {
-          alert('Please select a valid JSON backup file.');
-        }
-      };
-      reader.readAsText(file);
+    function escapeHTML(str) {
+      return str.replace(/[&<>'"]/g, tag => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+      }[tag]));
     }
 
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    document.getElementById('affirmation-box').addEventListener('input', saveAll);
+    document.getElementById('notes-area').addEventListener('input', saveAll);
+    for (let i = 0; i < 3; i++) {
+      document.getElementById(`top3-check-${i}`).addEventListener('change', applyDataToUI);
     }
 
-    // Initialize Dashboard
-    renderWeek();
-    renderHabits();
+    updateClock();
+    setInterval(updateClock, 60000);
+    loadData();
   </script>
 </body>
 </html>
